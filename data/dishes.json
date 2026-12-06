@@ -452,7 +452,7 @@
         { "name": "garlic and white pepper", "source": "diners" }
       ],
       "hiddenFlags": [],
-      "photos": ["images/dishes/pad-see-ew-tofu-1.jpg"],
+      "photos": ["images/dishes/pad-see-ew-tofu-1.jpg", "images/dishes/pad-see-ew-tofu-2.jpg"],
       "art": { "vessel": "plate", "items": ["widenoodles:#8B5A2E", "tofu", "greens", "egg"] },
       "diners": {
         "reports": 24,
@@ -681,7 +681,7 @@
         { "name": "cinnamon and cardamom", "source": "diners" }
       ],
       "hiddenFlags": [],
-      "photos": ["images/dishes/veg-massaman-1.jpg"],
+      "photos": ["images/dishes/veg-massaman-1.jpg", "images/dishes/veg-massaman-2.jpg"],
       "art": { "vessel": "bowl", "base": "#C47F38", "items": ["potato", "carrot", "peanuts", "siderice"] },
       "diners": {
         "reports": 13,

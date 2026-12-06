@@ -655,7 +655,9 @@ function viewDish(id) {
 
   const gallery = `<div class="gallery" aria-label="Photos of ${esc(d.name)}">
     <div class="track" id="gallery-track">${variants.map((v) => `<div class="slide" role="group" aria-label="Photo ${v + 1} of ${variants.length}">${photoHTML(d, v)}</div>`).join('')}</div>
-    ${variants.length > 1 ? `<div class="dots" aria-hidden="true">${variants.map((v) => `<i class="${v === 0 ? 'on' : ''}"></i>`).join('')}</div>` : ''}
+    ${variants.length > 1 ? `<div class="dots" aria-hidden="true">${variants.map((v) => `<i class="${v === 0 ? 'on' : ''}" data-i="${v}"></i>`).join('')}</div>
+    <button type="button" class="gal-btn prev" aria-label="Previous photo" hidden>${ICONS.back}</button>
+    <button type="button" class="gal-btn next" aria-label="Next photo">${ICONS.back}</button>` : ''}
   </div>${d.photoNote ? `<p class="photo-note">${esc(d.photoNote)}</p>` : ''}`;
 
   let status;
@@ -778,12 +780,55 @@ function viewDish(id) {
     after: () => {
       const track = $('#gallery-track');
       if (!track) return;
-      track.addEventListener('scroll', () => {
-        const i = Math.round(track.scrollLeft / track.clientWidth);
-        $$('.gallery .dots i').forEach((dot, j) => dot.classList.toggle('on', i === j));
-      }, { passive: true });
+      initGallery(track);
     },
   };
+}
+
+/** Photo gallery: touch swipes natively; mouse users can drag, use the arrows or click a dot. */
+function initGallery(track) {
+  const gallery = track.closest('.gallery');
+  const count = track.children.length;
+  const index = () => Math.round(track.scrollLeft / track.clientWidth);
+  const go = (i) => track.scrollTo({ left: Math.max(0, Math.min(count - 1, i)) * track.clientWidth, behavior: 'smooth' });
+  const sync = () => {
+    const i = index();
+    $$('.dots i', gallery).forEach((dot, j) => dot.classList.toggle('on', i === j));
+    const prev = $('.gal-btn.prev', gallery);
+    const next = $('.gal-btn.next', gallery);
+    if (prev) prev.hidden = i <= 0;
+    if (next) next.hidden = i >= count - 1;
+  };
+  track.addEventListener('scroll', sync, { passive: true });
+  gallery.addEventListener('click', (e) => {
+    if (e.target.closest('.gal-btn.prev')) go(index() - 1);
+    else if (e.target.closest('.gal-btn.next')) go(index() + 1);
+    else if (e.target.matches('.dots i')) go(Number(e.target.dataset.i));
+  });
+  track.addEventListener('dragstart', (e) => e.preventDefault());
+
+  // Mouse drag, snapping to the nearest photo in the drag's direction
+  let drag = null;
+  track.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || count < 2) return;
+    drag = { x: e.clientX, left: track.scrollLeft, start: index() };
+    track.classList.add('dragging');
+    track.setPointerCapture(e.pointerId);
+  });
+  track.addEventListener('pointermove', (e) => {
+    if (drag) track.scrollLeft = drag.left - (e.clientX - drag.x);
+  });
+  const end = (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    const threshold = track.clientWidth * 0.15;
+    const target = dx < -threshold ? drag.start + 1 : dx > threshold ? drag.start - 1 : drag.start;
+    track.classList.remove('dragging');
+    drag = null;
+    go(target);
+  };
+  track.addEventListener('pointerup', end);
+  track.addEventListener('pointercancel', end);
 }
 
 function heatVsText(v) {

@@ -25,6 +25,7 @@ They stand in for the diner photos the real product would collect, so the app la
 | `tofu-pad-thai-2.jpg` | [Vegan noodles with tofu vegetables](https://www.magnific.com/free-photo/vegan-noodles-with-tofu-vegetables_40796416.htm) | valeria_aksakova |
 | `tofu-pad-thai-3.jpg` | [Thailand street food pad thai with tofu plate table restaurant cafe](https://www.magnific.com/premium-photo/thailand-street-food-pad-thai-with-tofu-plate-table-restaurant-cafe_9967714.htm) | user20895598 |
 | `pad-see-ew-tofu-1.jpg` | [Asian vegan stir fry with tofu rice noodles vegetables top view](https://www.magnific.com/premium-photo/asian-vegan-stir-fry-with-tofu-rice-noodles-vegetables-top-view_9642205.htm) | user20895598 |
+| `pad-see-ew-tofu-2.jpg` | [Stir-fried noodles with tofu and vegetables, vegan and vegetarian food style](https://www.magnific.com/premium-photo/stir-fried-noodles-with-tofu-vegetables-vegan-vegetarian-food-style_19508178.htm) | topntp26 |
 | `khao-soi-tofu-1.jpg` | [Vegan thai curry](https://www.magnific.com/premium-photo/vegan-thai-curry_79446717.htm) | Jagua |
 | `khao-soi-tofu-2.jpg` | [Closeup bowl curry ramen noodles with wooden spoon dark background](https://www.magnific.com/premium-photo/closeup-bowl-curry-ramen-noodles-with-wooden-spoon-dark-background_428339811.htm) | LYCHEE CHEE |
 | `beef-pad-see-ew-1.jpg` | [Fried noodle with pork soy sauce vegetable](https://www.magnific.com/free-photo/fried-noodle-with-pork-soy-sauce-vegetable_10726364.htm) | jcomp |
@@ -34,6 +35,7 @@ They stand in for the diner photos the real product would collect, so the app la
 | `basil-tofu-1.jpg` | [Fried tofu with peppers garlic herbs vegetarian food healthy eating diet](https://www.magnific.com/premium-photo/fried-tofu-with-peppers-garlic-herbs-vegetarian-food-healthy-eating-diet_173094020.htm) | vladislav_chusov |
 | `basil-tofu-2.jpg` | [Spicy fried basil leaf with chicken rice](https://www.magnific.com/free-photo/spicy-fried-basil-leaf-with-chicken-rice_3816384.htm) | lifeforstock |
 | `veg-massaman-1.jpg` | [Thai yellow curry with vegetables coconut milk served black bowl dark rustic table](https://www.magnific.com/premium-photo/thai-yellow-curry-with-vegetables-coconut-milk-served-black-bowl-dark-rustic-table_432577308.htm) | pixel_mart |
+| `veg-massaman-2.jpg` | [Chef at the kitchen preparing massaman curry with sweet potato and many spices](https://www.magnific.com/premium-photo/chef-kitchen-preparing-massaman-curry-with-sweet-potato-many-spices_289488057.htm) | romanzaiets |
 | `panang-chicken-1.jpg` | [Thai food concept authentic thai chicken panang curry panang kai ceramic bowl black background with copy space](https://www.magnific.com/premium-photo/thai-food-concept-authentic-thai-chicken-panang-curry-panang-kai-ceramic-bowl-black-background-with-copy-space_23385383.htm) | tysb |
 | `panang-chicken-2.jpg` | [Chicken red curry black cup](https://www.magnific.com/free-photo/chicken-red-curry-black-cup_8971109.htm) | jcomp |
 | `panang-chicken-3.jpg` | [Chicken red curry black cup](https://www.magnific.com/free-photo/chicken-red-curry-black-cup_8971113.htm) | jcomp |

@@ -473,9 +473,28 @@ details.outs .rows .thumb { filter: grayscale(0.7); opacity: .85; }
 .gallery .track::-webkit-scrollbar { display: none; }
 .gallery .slide { flex: none; width: 100%; aspect-ratio: 4 / 3; scroll-snap-align: start; position: relative; }
 .gallery .slide svg, .gallery .slide img { width: 100%; height: 100%; object-fit: cover; }
-.gallery .dots { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 7px; pointer-events: none; }
-.gallery .dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.5); }
-.gallery .dots i.on { background: #fff; }
+.gallery .track.dragging { scroll-snap-type: none; cursor: grabbing; }
+.gallery .slide img { -webkit-user-drag: none; user-select: none; }
+.gallery .dots { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); display: flex; justify-content: center; gap: 0; }
+/* Arrows only where there is a mouse; touch screens swipe */
+.gal-btn {
+  position: absolute; top: 50%; width: var(--tap); height: var(--tap); margin-top: calc(var(--tap) / -2);
+  display: none; place-items: center; border: 0; padding: 0; background: none; cursor: pointer; color: #1c1c1e;
+}
+.gal-btn::before { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.85); box-shadow: 0 1px 4px rgba(0, 0, 0, .25); }
+.gal-btn svg { position: relative; width: 20px; height: 20px; }
+.gal-btn.prev { left: 8px; }
+.gal-btn.next { right: 8px; }
+.gal-btn.next svg { transform: scaleX(-1); }
+.gal-btn:focus-visible { outline: 3px solid var(--tint); outline-offset: -2px; border-radius: 50%; }
+@media (hover: hover) and (pointer: fine) {
+  .gallery .track { cursor: grab; }
+  .gal-btn { display: grid; }
+  .gal-btn[hidden] { display: none; }
+}
+.gallery .dots i { width: 14px; height: 20px; display: grid; place-items: center; cursor: pointer; }
+.gallery .dots i::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.5); box-shadow: 0 0 2px rgba(0, 0, 0, .3); }
+.gallery .dots i.on::after { background: #fff; }
 .photo-note { margin: 8px 20px 0; font-size: 15px; color: var(--label-2); }
 
 .dish-head { padding: 16px 16px 0; }
