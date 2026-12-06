@@ -208,15 +208,34 @@ function heartBtn(dish, extraClass = '') {
   return `<button type="button" class="icon-btn heart ${extraClass}" data-action="toggle-save" data-id="${dish.id}" aria-pressed="${on}" aria-label="${on ? 'Saved' : 'Save'}: ${esc(dish.name)}">${ICONS.heart}</button>`;
 }
 
-function rowHTML(dish, { note = '', noteClass = '' } = {}) {
-  return `<a class="row" href="#/dish/${dish.id}">
-    <span class="thumb">${photoHTML(dish, 0, { note: false })}</span>
+/** A compact dish row: name and price, then heat and portion on one line, then one status line. */
+function rowHTML(d, status = '') {
+  return `<a class="row srow" href="#/dish/${d.id}">
+    <span class="thumb">${photoHTML(d, 0, { note: false })}</span>
     <span class="info">
-      <span class="top"><span class="name">${esc(dish.name)}</span><span class="leader" aria-hidden="true"></span><span class="price">$${dish.price}</span></span>
-      ${tagsHTML(dish).replace('<ul', '<ul aria-label="Tags"')}
-      ${note ? `<span class="note ${noteClass}" style="display:block">${esc(note)}</span>` : ''}
+      <span class="top"><span class="name">${esc(d.name)}</span><span class="price">$${d.price}</span></span>
+      <span class="srow-meta">
+        <span>${heatPips(d.spice)}<span class="visually-hidden">Heat: </span>${esc(HEAT_SCALE[d.spice].name)}</span>
+        <span>${bowlsHTML(PORTION_LEVEL[d.portion])}<span class="visually-hidden">Portion: </span>${esc(PORTION_WORDS[d.portion])}</span>
+      </span>
+      ${status}
     </span>
   </a>`;
+}
+
+/** The status line for a row: whether the dish fits, or the first thing to check, or why it doesn't fit. */
+function rowStatusHTML(ev, { fitText = 'Fits you' } = {}) {
+  if (ev.status === 'fit') return `<span class="srow-status fit">${ICONS.check}${esc(fitText)}</span>`;
+  if (ev.status === 'check') return `<span class="srow-status check">${esc(ev.check[0])}${ev.check.length > 1 ? ` +${ev.check.length - 1}` : ''}</span>`;
+  return `<span class="srow-status out">${esc([...new Set(ev.out.map(shortReason))].join(' · '))}</span>`;
+}
+
+/** On Menu, fitting rows show the diet instead, since their section already says they fit. */
+function dietStatusHTML(d) {
+  const t = dishTags(d, state.needs, DATA.options)[0];
+  if (t.kind === 'diet') return `<span class="srow-status diet">${ICONS.leaf}${esc(t.text)}</span>`;
+  if (t.kind === 'check') return `<span class="srow-status check">${esc(t.text)}</span>`;
+  return `<span class="srow-status plain">${esc(t.text)}</span>`;
 }
 
 function suggestionsHTML(action = 'apply-suggestion') {
@@ -476,20 +495,20 @@ function viewMenu() {
 
   const fitsLabel = needsAreDefault() ? `All dishes (${s.fits.length})` : `Fits your needs (${s.fits.length})`;
   const fitsHTML = s.fits.length
-    ? `<ul class="rows">${s.fits.map((d) => `<li>${rowHTML(d)}</li>`).join('')}</ul>`
+    ? `<ul class="rows">${s.fits.map((d) => `<li>${rowHTML(d, dietStatusHTML(d))}</li>`).join('')}</ul>`
     : emptyHTML();
 
   const checksHTML = s.checks.length
     ? `<section class="group-check" aria-labelledby="h-check">
         <div class="section-head"><h2 class="h2" id="h-check">Needs checking (${s.checks.length})</h2></div>
         <p class="muted" style="margin-bottom:10px">These look like they fit, but probably contain something the menu doesn't mention.</p>
-        <ul class="rows">${s.checks.map((d) => `<li>${rowHTML(d, { note: s.evals[d.id].check.join('; '), noteClass: 'warn' })}</li>`).join('')}</ul>
+        <ul class="rows">${s.checks.map((d) => `<li>${rowHTML(d, rowStatusHTML(s.evals[d.id]))}</li>`).join('')}</ul>
       </section>`
     : '';
 
   const outsHTML = s.outs.length
     ? `<details class="outs"><summary>Doesn't fit (${s.outs.length})</summary>
-        <ul class="rows">${s.outs.map((d) => `<li>${rowHTML(d, { note: s.evals[d.id].out.join('; '), noteClass: 'out' })}</li>`).join('')}</ul>
+        <ul class="rows">${s.outs.map((d) => `<li>${rowHTML(d, rowStatusHTML(s.evals[d.id]))}</li>`).join('')}</ul>
       </details>`
     : '';
 
@@ -514,26 +533,6 @@ function viewMenu() {
 }
 
 // Saved tab
-/** A compact Saved row: name and price, then heat and portion on one line, then whether it fits. */
-function savedRowHTML(d, ev) {
-  const status = ev.status === 'fit'
-    ? `<span class="srow-status fit">${ICONS.check}Fits you</span>`
-    : ev.status === 'check'
-      ? `<span class="srow-status check">${esc(ev.check[0])}</span>`
-      : `<span class="srow-status out">${esc(shortReason(ev.out[0]))}${ev.out.length > 1 ? ` +${ev.out.length - 1}` : ''}</span>`;
-  return `<a class="row srow" href="#/dish/${d.id}">
-    <span class="thumb">${photoHTML(d, 0, { note: false })}</span>
-    <span class="info">
-      <span class="top"><span class="name">${esc(d.name)}</span><span class="price">$${d.price}</span></span>
-      <span class="srow-meta">
-        <span>${heatPips(d.spice)}<span class="visually-hidden">Heat: </span>${esc(HEAT_SCALE[d.spice].name)}</span>
-        <span>${bowlsHTML(PORTION_LEVEL[d.portion])}<span class="visually-hidden">Portion: </span>${esc(PORTION_WORDS[d.portion])}</span>
-      </span>
-      ${status}
-    </span>
-  </a>`;
-}
-
 function viewSaved() {
   const saved = state.saved.map((id) => byId[id]).filter(Boolean);
   state.compareSel = state.compareSel.filter((id) => state.saved.includes(id));
@@ -554,7 +553,7 @@ function viewSaved() {
         const full = !checked && sel.length >= 3;
         return `<li class="select-row">
           <label class="cmp-toggle"><input type="checkbox" data-action="toggle-compare" data-id="${d.id}" ${checked ? 'checked' : ''} ${full ? 'disabled' : ''}><span class="visually-hidden">Compare ${esc(d.name)}</span></label>
-          ${savedRowHTML(d, ev)}</li>`;
+          ${rowHTML(d, rowStatusHTML(ev))}</li>`;
       }).join('')}</ul>
       ${sel.length >= 3 && saved.length > 3 ? '<p class="muted" style="margin-top:10px">You can compare up to 3 at a time.</p>' : ''}`;
   }
