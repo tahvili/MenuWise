@@ -115,7 +115,7 @@ The scale lives in `HEAT_SCALE` in `js/logic.js`. Each dish's `spice` value is i
 
 ## Design
 
-The app looks like a printed menu on warm paper: ink rules instead of floating cards, dish names and prices set in a serif with dotted leaders, a kitchen-ticket order card, and chili red as the only action colour. Body text is Atkinson Hyperlegible Next, made for low-vision readers. Headings use Young Serif. Both fonts are self-hosted in `fonts/` under the SIL Open Font License. All text colours meet WCAG AA on their backgrounds.
+The app follows native phone conventions so it feels like a real app, not a mock-up: the phone's own system font, grey grouped backgrounds with white sections, a navigation bar whose title appears as the large heading scrolls away, a bottom tab bar, and chat bubbles for questions. Blue is used only for things you can tap. Other colour carries meaning: the heat ramp, green for dishes that fit, amber for "check with your server", red for things to avoid. All text colours meet WCAG AA on their backgrounds.
 
 ## Editing content
 

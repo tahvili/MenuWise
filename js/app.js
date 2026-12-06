@@ -222,11 +222,11 @@ function viewStart() {
   return {
     topbar: false,
     body: `<div class="start">
-      <div class="masthead">${logoMark(40)}<span class="eyebrow">A menu guide for diners</span></div>
+      <div class="hero-photo" aria-hidden="true">${photoHTML(preview[0], 0, { note: false })}</div>
       <div class="hero">
-        <h1 class="brand" tabindex="-1">Menu<em>Wise</em></h1>
-        <p class="tagline">Read any menu in plain words, and order the dish you'll actually enjoy.</p>
-        <div class="plates" aria-hidden="true">${preview.map((d) => `<div class="ph">${photoHTML(d, 0, { note: false })}<span>${esc(d.name)}</span></div>`).join('')}</div>
+        ${logoMark(56)}
+        <h1 class="brand" tabindex="-1">MenuWise</h1>
+        <p class="tagline">Scan a menu to see what each dish is, how hot it is, and which ones suit you.</p>
       </div>
       <div class="actions">
         <button type="button" class="btn primary block" data-action="scan">${ICONS.camera} Scan menu</button>
@@ -295,7 +295,7 @@ function viewNeeds() {
         ${heatPips(s.max)}
         <span class="hp-text">
           <span class="hp-name">${esc(any ? 'Any heat' : h.name)}</span>
-          <span class="hp-like">${esc(any ? "Up to bird's-eye chili. Bring it on." : `${h.like}. ${h.feel}`)}</span>
+          <span class="hp-like">${esc(any ? "Every level, up to bird's-eye chili." : `${h.like}. ${h.feel}`)}</span>
           ${any ? '' : `<span class="hp-menu">Menus often say “${esc(h.menuWord)}”</span>`}
         </span>
       </label>`;
@@ -416,11 +416,11 @@ function viewPicks() {
   } else {
     body = `${top.map((d, i) => `
       <article class="card" aria-labelledby="pick-${d.id}">
-        <span class="rank" aria-hidden="true">${i + 1}</span>
         ${heartBtn(d)}
         <div class="photo">${photoHTML(d, 0)}</div>
         <div class="card-body">
           <div class="card-head">
+            <span class="rank" aria-hidden="true">${i + 1}</span>
             <h2 id="pick-${d.id}"><a href="#/dish/${d.id}"><span class="visually-hidden">Pick ${i + 1}: </span>${esc(d.name)}</a></h2>
             <span class="leader" aria-hidden="true"></span><span class="price">$${d.price}</span>
           </div>
@@ -1046,13 +1046,15 @@ function mount(v) {
     els.topbar.hidden = true;
   } else {
     els.topbar.hidden = false;
-    els.topbar.innerHTML = `${v.back ? `<a class="icon-btn back" href="${esc(v.back)}" aria-label="${esc(v.backLabel || 'Back')}">${ICONS.back}</a>` : ''}
+    els.topbar.innerHTML = `${v.back ? `<a class="icon-btn back" href="${esc(v.back)}" aria-label="${esc(v.backLabel || 'Back')}">${ICONS.back}</a>` : '<span class="nav-spacer"></span>'}
       <span class="title">${esc(v.title || '')}</span>
-      <button type="button" class="sample-pill" data-action="about-sample"><span>Sample menu</span></button>
-      ${v.right || ''}`;
+      <span class="right"><button type="button" class="sample-pill" data-action="about-sample"><span>Sample menu</span></button>${v.right || ''}</span>`;
   }
   els.main.innerHTML = v.body;
   els.topbar.classList.remove('scrolled');
+  // Like a native large title: the bar's title appears once the page heading scrolls away
+  const pageTitle = els.main.querySelector('h1');
+  els.topbar.classList.toggle('large', !!pageTitle && !pageTitle.classList.contains('visually-hidden'));
 
   // Bottom tabs (F9): visible on every screen once the menu is confirmed
   if (v.tabs && state.scanned) {

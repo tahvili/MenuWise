@@ -1,13 +1,4 @@
-# Credits
-
-## Fonts
-
-Both fonts are self-hosted in `fonts/` and licensed under the [SIL Open Font License 1.1](https://openfontlicense.org/). The licence texts are in the same folder.
-
-- [Young Serif](https://github.com/noirblancrouge/YoungSerif), © The Young Serif Project Authors
-- [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next), © The Atkinson Hyperlegible Next Project Authors, made with the Braille Institute
-
-## Photos
+# Photo credits
 
 The dish photos in `images/dishes/` are stock photos from [Magnific (Freepik)](https://www.magnific.com/). They were downloaded with the project owner's Premium licence for use in this prototype, then cropped to 4:3 and resized to 1200 × 900. They are not licensed for reuse outside this project. Please don't copy them into other work.
 
