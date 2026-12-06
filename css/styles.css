@@ -125,7 +125,7 @@ h1, h2, h3, p { margin: 0; }
 .topbar.scrolled { border-bottom-color: rgba(60, 60, 67, 0.29); }
 .topbar .nav-spacer { width: var(--tap); }
 .topbar .title {
-  position: absolute; left: 50%; top: calc(var(--safe-top) + 14px); transform: translateX(-50%); max-width: calc(100% - 232px);
+  position: absolute; left: 50%; top: calc(var(--safe-top) + 14px); transform: translateX(-50%); max-width: calc(100% - 2 * var(--side, 116px) - 28px);
   text-align: center; font-size: 17px; font-weight: 600;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity .15s;
 }

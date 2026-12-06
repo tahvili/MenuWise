@@ -292,6 +292,7 @@ function viewReading() {
   }, 2000);
   return {
     title: 'Reading menu',
+    pill: false,
     body: `<div class="reading">
       <div class="scan-frame">${menuThumb()}<div class="beam"></div></div>
       <div>
@@ -314,6 +315,7 @@ function viewConfirm() {
     .join('');
   return {
     title: 'Check the menu',
+    pill: false,
     back: '#/',
     body: `<div class="screen">
       <p class="eyebrow">${esc(DATA.restaurant.name)}</p>
@@ -1135,7 +1137,10 @@ function mount(v) {
     els.topbar.hidden = false;
     els.topbar.innerHTML = `${v.back ? `<a class="icon-btn back" href="${esc(v.back)}" aria-label="${esc(v.backLabel || 'Back')}">${ICONS.back}</a>` : '<span class="nav-spacer"></span>'}
       <span class="title">${esc(v.title || '')}</span>
-      <span class="right"><button type="button" class="sample-pill" data-action="about-sample"><span>Sample menu</span><span class="visually-hidden">: change menu</span></button>${v.right || ''}</span>`;
+      <span class="right">${v.pill === false ? '' : '<button type="button" class="sample-pill" data-action="about-sample"><span>Sample</span><span class="visually-hidden"> menu: change menu</span></button>'}${v.right || ''}</span>`;
+    // Keep the centred title clear of whichever side is wider
+    const side = Math.max(els.topbar.firstElementChild.offsetWidth, els.topbar.querySelector('.right').offsetWidth);
+    els.topbar.style.setProperty('--side', `${side}px`);
   }
   els.main.innerHTML = v.body;
   els.topbar.classList.remove('scrolled');
