@@ -1,8 +1,8 @@
 // MenuWise prototype: screens S1–S11, hash routing, state and instrumentation.
 import {
-  SPICE_LEVELS, SPICE_WORDS, PORTION_WORDS, PORTION_LEVEL, BUDGET_MIN, BUDGET_MAX,
+  SPICE_LEVELS, PORTION_WORDS, PORTION_LEVEL, BUDGET_MIN, BUDGET_MAX, HEAT_SCALE, HEAT_MAX,
   defaultNeeds, spiceLevel, summarize, likeCount, loosenSuggestions, dishTags,
-  whyItFits, dinerStats, answerQuestion, evaluateDish, dietLabel,
+  whyItFits, dinerStats, answerQuestion, evaluateDish, dietLabel, heat, heatVsLimit,
 } from './logic.js';
 import { dishArt, menuThumb, logoMark } from './art.js';
 
@@ -44,7 +44,7 @@ const ICONS = {
 
 /* ---------- State ---------- */
 
-const STORE_KEY = 'menuwise.v1';
+const STORE_KEY = 'menuwise.v2';
 let DATA = null;
 let byId = {};
 
@@ -56,6 +56,7 @@ function freshState() {
     compareSel: [],
     ratings: {},
     requests: {},
+    heatReq: {},
     lastList: '#/picks',
   };
 }
@@ -109,7 +110,7 @@ function current() {
 
 function needsAreDefault() {
   const n = state.needs;
-  return !n.diets.length && n.budget >= BUDGET_MAX && n.spice === 'hot' && !n.likes.length && !n.avoids.length;
+  return !n.diets.length && n.budget >= BUDGET_MAX && n.spice === 'any' && !n.likes.length && !n.avoids.length;
 }
 
 function needsSummaryHTML() {
@@ -117,7 +118,7 @@ function needsSummaryHTML() {
   const parts = [];
   if (n.diets.length) parts.push(n.diets.map((d) => dietLabel(DATA.options, d)).join(', '));
   parts.push(n.budget >= BUDGET_MAX ? 'Any budget' : `Up to $${n.budget}`);
-  parts.push(n.spice === 'hot' ? 'Any spice' : spiceLevel(n.spice).label);
+  parts.push(n.spice === 'any' ? 'Any heat' : `${spiceLevel(n.spice).label} at most`);
   if (n.likes.length) parts.push(`With ${n.likes.join(' or ').toLowerCase()}`);
   if (n.avoids.length) parts.push(`No ${n.avoids.join(', ').toLowerCase()}`);
   return `<div class="needs-bar"><p class="txt"><span class="visually-hidden">Your needs: </span><strong>${parts.map(esc).join(' · ')}</strong></p><a class="btn ghost" href="#/needs">Edit</a></div>`;
@@ -133,12 +134,21 @@ function photoHTML(dish, variant = 0, { note = true } = {}) {
   return `${dishArt(dish, variant)}<span class="visually-hidden">Illustration of ${esc(dish.name)}</span>${note ? '<span class="img-note" aria-hidden="true">Sample image</span>' : ''}`;
 }
 
+/** Four pips; the first `level` are lit. Colour comes from the level. */
+function heatPips(level) {
+  return `<span class="pips h${level}" aria-hidden="true">${[1, 2, 3, 4].map((i) => `<i class="${i <= level ? 'on' : ''}"></i>`).join('')}</span>`;
+}
+
+/** How to say a heat level to the server, from the restaurant's own phrases. */
+function heatSay(level) {
+  return (DATA.options.heatPhrases || []).find((x) => x.level === level) || null;
+}
+
 function tagsHTML(dish) {
   return `<ul class="tags">${dishTags(dish, state.needs, DATA.options)
     .map((t) => {
       if (t.kind === 'spice') {
-        const pips = [1, 2, 3, 4].map((i) => `<i class="${i <= t.level ? 'on' : ''}"></i>`).join('');
-        return `<li class="tag spice"><span class="pips" aria-hidden="true">${pips}</span>${esc(t.text)}</li>`;
+        return `<li class="tag spice">${heatPips(t.level)}<span class="visually-hidden">Heat ${t.level} of ${HEAT_MAX}: </span>${esc(t.text)}</li>`;
       }
       return `<li class="tag ${t.kind}">${esc(t.text)}</li>`;
     })
@@ -179,7 +189,7 @@ function rowHTML(dish, { note = '', noteClass = '' } = {}) {
   return `<a class="row" href="#/dish/${dish.id}">
     <span class="thumb">${photoHTML(dish, 0, { note: false })}</span>
     <span class="info">
-      <span class="top"><span class="name">${esc(dish.name)}</span><span class="price">$${dish.price}</span></span>
+      <span class="top"><span class="name">${esc(dish.name)}</span><span class="leader" aria-hidden="true"></span><span class="price">$${dish.price}</span></span>
       ${tagsHTML(dish).replace('<ul', '<ul aria-label="Tags"')}
       ${note ? `<span class="note ${noteClass}" style="display:block">${esc(note)}</span>` : ''}
     </span>
@@ -212,11 +222,11 @@ function viewStart() {
   return {
     topbar: false,
     body: `<div class="start">
+      <div class="masthead">${logoMark(40)}<span class="eyebrow">A menu guide for diners</span></div>
       <div class="hero">
-        ${logoMark(56)}
-        <h1 class="brand" tabindex="-1">MenuWise</h1>
-        <p class="tagline">Understand any menu. Pick a dish you'll enjoy.</p>
-        <div class="plates" aria-hidden="true">${preview.map((d, i) => `<div class="ph">${dishArt(d, i)}</div>`).join('')}</div>
+        <h1 class="brand" tabindex="-1">Menu<em>Wise</em></h1>
+        <p class="tagline">Read any menu in plain words, and order the dish you'll actually enjoy.</p>
+        <div class="plates" aria-hidden="true">${preview.map((d) => `<div class="ph">${photoHTML(d, 0, { note: false })}<span>${esc(d.name)}</span></div>`).join('')}</div>
       </div>
       <div class="actions">
         <button type="button" class="btn primary block" data-action="scan">${ICONS.camera} Scan menu</button>
@@ -254,7 +264,7 @@ function viewConfirm() {
   const list = sections
     .map((s) => `<li class="sec">${esc(s)}</li>${DATA.dishes
       .filter((d) => d.section === s)
-      .map((d) => `<li><span>${esc(d.name)}</span><span class="price">$${d.price}</span></li>`)
+      .map((d) => `<li><span>${esc(d.name)}</span><span class="leader" aria-hidden="true"></span><span class="price">$${d.price}</span></li>`)
       .join('')}`)
     .join('');
   return {
@@ -277,9 +287,18 @@ function viewConfirm() {
 function viewNeeds() {
   const n = state.needs;
   const o = DATA.options;
-  const spice = SPICE_LEVELS.map((s, i) => {
-    const sub = ['0', '0–1', 'up to 2', 'any'][i];
-    return `<input type="radio" name="spice" id="spice-${s.id}" value="${s.id}" ${n.spice === s.id ? 'checked' : ''}><label for="spice-${s.id}">${s.label}<small>${sub}</small></label>`;
+  const spice = SPICE_LEVELS.map((s) => {
+    const h = heat(s.max);
+    const any = s.id === 'any';
+    return `<input type="radio" name="spice" id="spice-${s.id}" value="${s.id}" ${n.spice === s.id ? 'checked' : ''}>
+      <label for="spice-${s.id}">
+        ${heatPips(s.max)}
+        <span class="hp-text">
+          <span class="hp-name">${esc(any ? 'Any heat' : h.name)}</span>
+          <span class="hp-like">${esc(any ? "Up to bird's-eye chili. Bring it on." : `${h.like}. ${h.feel}`)}</span>
+          ${any ? '' : `<span class="hp-menu">Menus often say “${esc(h.menuWord)}”</span>`}
+        </span>
+      </label>`;
   }).join('');
 
   return {
@@ -307,8 +326,10 @@ function viewNeeds() {
       </div>
 
       <fieldset class="field">
-        <legend>Spice level <span class="hint">how hot can it be?</span></legend>
-        <div class="segmented">${spice}</div>
+        <legend>Most heat you enjoy</legend>
+        <p class="field-help">Pick the hottest food you'd happily eat. MenuWise rates every dish on the same scale.</p>
+        <div class="heat-picker">${spice}</div>
+        <button type="button" class="link-btn" data-action="heat-scale">How the heat scale works</button>
       </fieldset>
 
       <fieldset class="field">
@@ -401,7 +422,7 @@ function viewPicks() {
         <div class="card-body">
           <div class="card-head">
             <h2 id="pick-${d.id}"><a href="#/dish/${d.id}"><span class="visually-hidden">Pick ${i + 1}: </span>${esc(d.name)}</a></h2>
-            <span class="price">$${d.price}</span>
+            <span class="leader" aria-hidden="true"></span><span class="price">$${d.price}</span>
           </div>
           ${tagsHTML(d)}
           <p class="why"><strong>Why it fits:</strong> ${esc(whyItFits(d, state.needs, DATA.options))}</p>
@@ -525,7 +546,7 @@ function viewCompare() {
     <div class="crow first">${dishes.map((d) => `<div><div class="cimg">${photoHTML(d, 0, { note: false })}</div></div>`).join('')}</div>
     <div class="crow">${dishes.map((d) => `<div class="cname"><a href="#/dish/${d.id}">${esc(d.name)}</a></div>`).join('')}</div>
     ${row('Price', dishes.map((d) => `<div class="cell ${d.price === minPrice ? 'best' : ''}">$${d.price}${d.price === minPrice ? ' <span class="visually-hidden">(lowest)</span>' : ''}</div>`))}
-    ${row('Spice', dishes.map((d) => `<div class="cell">${SPICE_WORDS[d.spice]}${mini('spice', d.spice, 4)}</div>`))}
+    ${row('Heat', dishes.map((d) => `<div class="cell">${esc(heat(d.spice).name)}${mini(`spice h${d.spice}`, d.spice, 4)}</div>`))}
     ${row('Portion', dishes.map((d) => `<div class="cell">${PORTION_WORDS[d.portion]}${mini('portion', PORTION_LEVEL[d.portion], 3)}</div>`))}
     ${row('Diet', dishes.map((d) => `<div class="cell">${esc(dishTags(d, state.needs, DATA.options)[0].text)}</div>`))}
     ${row('Diners', dishes.map((d, i) => {
@@ -585,18 +606,30 @@ function viewDish(id) {
     </section>`;
   }).join('');
 
-  const spiceMeter = `<div class="meter spice">
-    <div class="mhead"><span class="mlabel">Spice</span>${srcHTML(fsrc.src, fsrc.n)}</div>
-    <div class="bar" role="img" aria-label="Spice ${d.spice} out of 4: ${SPICE_WORDS[d.spice]}">${[1, 2, 3, 4].map((i) => `<i class="${i <= d.spice ? 'on' : ''}"></i>`).join('')}</div>
-    <div class="scale"><span>None</span><span class="mval">${SPICE_WORDS[d.spice]} · ${d.spice} of 4</span><span>Hot</span></div>
-    ${stats.reports >= 3 && d.diners.spiceVsExpected ? `<p class="diner-note">Diners say: ${esc(vsText(d.diners.spiceVsExpected))}</p>` : ''}
+  const h = heat(d.spice);
+  const vs = heatVsLimit(d, state.needs);
+  const limit = spiceLevel(state.needs.spice);
+  const spiceMeter = `<div class="meter heat">
+    <div class="mhead"><span class="mlabel">Heat</span>${srcHTML(fsrc.src, fsrc.n)}</div>
+    <p class="heat-name">${esc(h.name)} <span class="heat-num">${d.spice} of ${HEAT_MAX}</span></p>
+    <p class="heat-like">${esc(h.like)}. ${esc(h.feel)}</p>
+    <ol class="heat-scale" aria-label="Heat scale">${HEAT_SCALE.map((x) => {
+      const here = x.level === d.spice;
+      const isLimit = vs && x.level === limit.max;
+      return `<li class="hs h${x.level} ${x.level <= d.spice ? 'fill' : ''} ${here ? 'here' : ''} ${isLimit ? 'limit' : ''}" ${here ? 'aria-current="true"' : ''}>
+        <i></i><span>${esc(x.short)}</span>${here ? '<span class="visually-hidden"> (this dish)</span>' : ''}${isLimit ? '<b class="limit-tag">Your limit</b>' : ''}
+      </li>`;
+    }).join('')}</ol>
+    ${vs ? `<p class="heat-vs ${vs.kind}">${esc(vs.text)}${vs.kind === 'at' && d.spice === 0 ? '' : ` (${esc(limit.label.toLowerCase())})`}.</p>` : ''}
+    ${stats.reports >= 3 && d.diners.spiceVsExpected ? `<p class="diner-note">Diners say the heat ${esc(heatVsText(d.diners.spiceVsExpected))}.</p>` : ''}
+    <button type="button" class="link-btn" data-action="heat-scale">How the heat scale works</button>
   </div>`;
 
   const portionLevel = PORTION_LEVEL[d.portion];
   const portionMeter = `<div class="meter portion">
     <div class="mhead"><span class="mlabel">Portion</span>${srcHTML(fsrc.src, fsrc.n)}</div>
     <div class="bar" role="img" aria-label="Portion: ${PORTION_WORDS[d.portion]}">${[1, 2, 3].map((i) => `<i class="${i <= portionLevel ? 'on' : ''}"></i>`).join('')}</div>
-    <div class="scale"><span>Light</span><span class="mval">${PORTION_WORDS[d.portion]}</span><span>Filling</span></div>
+    <div class="scale">${Object.keys(PORTION_WORDS).map((k) => `<span class="${k === d.portion ? 'mval' : ''}">${PORTION_WORDS[k]}</span>`).join('')}</div>
     ${stats.reports >= 3 && d.diners.portionVsExpected ? `<p class="diner-note">Diners say: ${esc(vsText(d.diners.portionVsExpected))}</p>` : ''}
   </div>`;
 
@@ -610,7 +643,7 @@ function viewDish(id) {
     dinersBlock = `<div class="diners">
       <div class="stat"><strong>${stats.reorderPct}%</strong><span>would order it again</span></div>
       <div class="vs">
-        <span class="tag">Spice: ${esc(vsText(d.diners.spiceVsExpected))}</span>
+        <span class="tag">Heat ${esc(heatVsText(d.diners.spiceVsExpected))}</span>
         <span class="tag">Portion: ${esc(vsText(d.diners.portionVsExpected))}</span>
       </div>
       ${stats.reports < 5 ? `<p class="thin">Only ${plural(stats.reports, 'diner has', 'diners have')} rated this. Treat it as a rough guide.</p>` : ''}
@@ -632,7 +665,7 @@ function viewDish(id) {
       ${gallery}
       <div class="dish-head">
         <p class="eyebrow">${esc(d.section)} · ${esc(DATA.restaurant.name)}</p>
-        <div class="titlerow"><h1 tabindex="-1">${esc(d.name)}</h1><span class="price">$${d.price}</span></div>
+        <div class="titlerow"><h1 tabindex="-1">${esc(d.name)}</h1><span class="leader" aria-hidden="true"></span><span class="price">$${d.price}</span></div>
         ${tagsHTML(d)}
         ${status}
       </div>
@@ -645,7 +678,7 @@ function viewDish(id) {
       ${flags}
 
       <section class="dsec" aria-labelledby="h-meters">
-        <div class="dsec-title"><h2 id="h-meters">Spice and portion</h2></div>
+        <div class="dsec-title"><h2 id="h-meters">Heat and portion</h2></div>
         <div class="meters">${spiceMeter}${portionMeter}</div>
       </section>
 
@@ -682,6 +715,10 @@ function viewDish(id) {
   };
 }
 
+function heatVsText(v) {
+  return { milder: 'is gentler than its rating', spicier: 'is hotter than its rating', 'as expected': 'matches its rating' }[v] || 'has no reports yet';
+}
+
 function vsText(v) {
   if (!v) return 'no data';
   return v === 'as expected' ? 'as expected' : `${v} than expected`;
@@ -709,7 +746,6 @@ function cleanRequest(r) {
 
 function requestOptions(d) {
   const opts = (d.hiddenFlags || []).map((f) => cleanRequest(f.request));
-  if (d.spice >= 1) opts.push('made mild');
   if (d.ingredients.some((i) => /\bpeanut|\bcashew/i.test(i.name))) opts.push('no nuts');
   if (d.ingredients.some((i) => /\begg\b/i.test(i.name) && !/noodles/i.test(i.name))) opts.push('no egg');
   return [...new Set(opts)];
@@ -727,9 +763,43 @@ function getRequests(d) {
   return state.requests[d.id];
 }
 
+/** The heat level to ask for: the diner's limit, or one step gentler when they set none. */
+function wantedHeat(d) {
+  const lim = spiceLevel(state.needs.spice);
+  return lim.id === 'any' ? Math.max(0, d.spice - 1) : Math.min(lim.max, d.spice);
+}
+
+function heatRequestOn(d) {
+  if (d.spice === 0) return false;
+  if (d.id in state.heatReq) return state.heatReq[d.id];
+  return spiceLevel(state.needs.spice).id !== 'any';
+}
+
+function heatRequestText(d) {
+  const level = wantedHeat(d);
+  const say = heatSay(level);
+  const what = level === 0 ? 'no chili at all' : `heat at ${heat(level).anchor} level`;
+  return say ? `${what} (“${say.say}”)` : what;
+}
+
 function orderLine(d) {
-  const reqs = getRequests(d);
+  const reqs = [...getRequests(d)];
+  if (heatRequestOn(d)) reqs.push(heatRequestText(d));
   return `Hi! Could I have the ${d.name}${reqs.length ? `, ${reqs.join(', ')}` : ''}, please?`;
+}
+
+function heatCardHTML(d) {
+  if (!heatRequestOn(d)) return '';
+  const level = wantedHeat(d);
+  const h = heat(level);
+  const say = heatSay(level);
+  return `<div class="heat-say">
+    ${heatPips(level)}
+    <div>
+      <p class="hs-title">${esc(h.name)} <span class="muted">· ${esc(h.like.toLowerCase())}</span></p>
+      ${say ? `<p class="hs-native" lang="th">${esc(say.native)}</p><p class="hs-roman">Say “${esc(say.say)}”</p>` : ''}
+    </div>
+  </div>`;
 }
 
 // S10 Order card
@@ -748,15 +818,15 @@ function viewOrder(id) {
       <div class="order-card">
         <p class="eyebrow">Read this to your server</p>
         <p class="order-line" id="order-line">“${esc(orderLine(d))}”</p>
+        <div id="heat-card">${heatCardHTML(d)}</div>
         <div class="order-dish">
           <span class="thumb">${photoHTML(d, 0, { note: false })}</span>
-          <span class="nm">${esc(d.name)}</span>
-          <span class="price">$${d.price}</span>
+          <span class="nm">${esc(d.name)}</span><span class="leader" aria-hidden="true"></span><span class="price">$${d.price}</span>
         </div>
       </div>
-      ${opts.length ? `<fieldset class="field">
+      ${opts.length || d.spice > 0 ? `<fieldset class="field">
         <legend>Add a request <span class="hint">optional</span></legend>
-        <div class="chips">${opts.map((o) => `<button type="button" class="chip" data-action="toggle-order-request" data-id="${d.id}" data-req="${esc(o)}" aria-pressed="${reqs.includes(o)}">${esc(o.charAt(0).toUpperCase() + o.slice(1))}</button>`).join('')}</div>
+        <div class="chips">${d.spice > 0 ? `<button type="button" class="chip" data-action="toggle-heat-request" data-id="${d.id}" aria-pressed="${heatRequestOn(d)}">${esc(wantedHeat(d) === 0 ? 'No chili at all' : `Heat: ${heat(wantedHeat(d)).name.toLowerCase()}`)}</button>` : ''}${opts.map((o) => `<button type="button" class="chip" data-action="toggle-order-request" data-id="${d.id}" data-req="${esc(o)}" aria-pressed="${reqs.includes(o)}">${esc(o.charAt(0).toUpperCase() + o.slice(1))}</button>`).join('')}</div>
       </fieldset>` : ''}
       <p style="margin-top:20px"><button type="button" class="btn secondary block" data-action="show-big">Show it larger to the server</button></p>
     </div>
@@ -788,7 +858,9 @@ function viewRate(id) {
           <button type="button" class="thumb-btn down" data-action="rate-set" data-key="thumb" data-value="down" data-id="${id}" aria-pressed="${draft.thumb === 'down'}">${ICONS.down}Wouldn't</button>
         </div>
       </div>
-      <fieldset class="field"><legend>Spice was</legend>${chipset('spice', [['milder', 'Milder'], ['as expected', 'As expected'], ['spicier', 'Spicier']])}</fieldset>
+      <fieldset class="field"><legend>Heat, compared with its rating</legend>
+        <p class="field-help">Rated ${esc(heat(d.spice).name.toLowerCase())}: ${esc(heat(d.spice).like.toLowerCase())}.</p>
+        ${chipset('spice', [['milder', 'Gentler'], ['as expected', 'About right'], ['spicier', 'Hotter']])}</fieldset>
       <fieldset class="field"><legend>Portion was</legend>${chipset('portion', [['smaller', 'Smaller'], ['as expected', 'As expected'], ['bigger', 'Bigger']])}</fieldset>
     </div>
     <div class="actionbar">
@@ -865,8 +937,43 @@ function closeAsk() {
   els.sheet.classList.remove('open');
   els.sheet.innerHTML = '';
   for (const el of [els.topbar, els.main, els.tabbar]) el.inert = false;
-  const btn = id && $(`.actionbar [data-action="ask"][data-id="${id}"]`);
-  if (btn) btn.focus();
+  const btn = id ? $(`.actionbar [data-action="ask"][data-id="${id}"]`) : sheetReturnFocus;
+  sheetReturnFocus = null;
+  if (btn && btn.isConnected) btn.focus();
+}
+
+/* ---------- Heat scale sheet ---------- */
+
+let sheetReturnFocus = null;
+function openHeatScale() {
+  sheetReturnFocus = document.activeElement;
+  const lim = spiceLevel(state.needs.spice);
+  els.sheet.innerHTML = `<div class="sheet-backdrop" data-action="close-ask"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="heat-title">
+      <div class="grab" aria-hidden="true"></div>
+      <div class="sheet-head"><h2 id="heat-title" tabindex="-1">The heat scale</h2>
+        <button type="button" class="icon-btn" data-action="close-ask" aria-label="Close heat scale">${ICONS.close}</button></div>
+      <div class="chat heat-sheet">
+        <p>“Mild” means something different in every kitchen. MenuWise rates heat against foods most people have tasted, so a 1 means the same on every menu.</p>
+        <ol class="scale-list">${HEAT_SCALE.map((x) => {
+          const say = heatSay(x.level);
+          const mine = lim.id !== 'any' && lim.max === x.level;
+          return `<li class="${mine ? 'mine' : ''}">
+            ${heatPips(x.level)}
+            <div>
+              <p class="sl-name">${x.level} · ${esc(x.name)}${mine ? ' <span class="sl-mine">Your limit</span>' : ''}</p>
+              <p>${esc(x.like)}. ${esc(x.feel)}</p>
+              <p class="muted">Menus often say “${esc(x.menuWord)}”${say ? `. In Thai: <span lang="th">${esc(say.native)}</span> (${esc(say.say)})` : ''}</p>
+            </div>
+          </li>`;
+        }).join('')}</ol>
+        <p class="muted">After your meal, you can say whether a dish was gentler or hotter than its rating. Those reports keep the scale honest.</p>
+      </div>
+    </div>`;
+  els.sheet.classList.add('open');
+  delete els.sheet.dataset.dish;
+  for (const el of [els.topbar, els.main, els.tabbar]) el.inert = true;
+  $('#heat-title').focus();
 }
 
 /* ---------- Toast ---------- */
@@ -1061,6 +1168,15 @@ const actions = {
     toast('<strong>Sample menu</strong>: this prototype simulates menu scanning and answers with sample data from a fictional restaurant.', 5000);
   },
   ask(el) { openAsk(el.dataset.id, el.dataset.q); },
+  'heat-scale'() { openHeatScale(); },
+  'toggle-heat-request'(el) {
+    const d = byId[el.dataset.id];
+    state.heatReq[d.id] = !heatRequestOn(d);
+    persist();
+    el.setAttribute('aria-pressed', heatRequestOn(d));
+    $('#order-line').textContent = `“${orderLine(d)}”`;
+    $('#heat-card').innerHTML = heatCardHTML(d);
+  },
   'ask-q'(el) { askQuestion(els.sheet.dataset.dish, el.dataset.q); },
   'close-ask'() { closeAsk(); },
   'close-ask-go'() { /* link navigates; route() closes the sheet */ },
@@ -1093,7 +1209,8 @@ const actions = {
     div.setAttribute('role', 'dialog');
     div.setAttribute('aria-label', 'Order, shown large');
     div.tabIndex = -1;
-    div.innerHTML = `<p>${esc(orderLine(d))}</p><small>Tap anywhere to close</small>`;
+    const say = heatRequestOn(d) ? heatSay(wantedHeat(d)) : null;
+    div.innerHTML = `<p>${esc(orderLine(d))}</p>${say ? `<p class="big-native" lang="th">${esc(say.native)}</p>` : ''}<small>Tap anywhere to close</small>`;
     div.addEventListener('click', () => div.remove());
     div.addEventListener('keydown', (e) => { if (e.key === 'Escape' || e.key === 'Enter') div.remove(); });
     els.app.appendChild(div);

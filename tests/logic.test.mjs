@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   summarize, defaultNeeds, likeCount, loosenSuggestions, answerQuestion, whyItFits, dinerStats,
+  HEAT_SCALE, SPICE_LEVELS, heatVsLimit,
 } from '../js/logic.js';
 
 const data = JSON.parse(readFileSync(new URL('../data/dishes.json', import.meta.url)));
@@ -63,7 +64,7 @@ test('scripted answers match by keyword, with fallback', () => {
 
 test('why it fits line', () => {
   const khao = data.dishes.find((d) => d.id === 'khao-soi-tofu');
-  assert.equal(whyItFits(khao, scenario, data.options), 'Vegetarian, mild (spice 1 of 4), and $6 under your budget. A full meal.');
+  assert.equal(whyItFits(khao, scenario, data.options), 'Vegetarian, pepper warm (heat 1 of 4), and $6 under your budget. A full meal.');
 });
 
 test('one-tap rating feeds diner stats', () => {
@@ -71,4 +72,29 @@ test('one-tap rating feeds diner stats', () => {
   const s = dinerStats(khao, { thumb: 'up' });
   assert.equal(s.reports, 15);
   assert.equal(s.reorderPct, 83);
+});
+
+test('heat scale: every level has a food anchor, and every limit maps to a level', () => {
+  assert.equal(HEAT_SCALE.length, 5);
+  HEAT_SCALE.forEach((h, i) => {
+    assert.equal(h.level, i);
+    assert.ok(h.anchor && h.like && h.feel && h.short);
+  });
+  for (const s of SPICE_LEVELS) assert.ok(HEAT_SCALE[s.max]);
+  assert.equal(data.options.heatPhrases.length, HEAT_SCALE.length);
+  for (const d of data.dishes) assert.ok(d.spice >= 0 && d.spice <= 4, d.id);
+});
+
+test('heat is shown relative to the diner\'s own limit', () => {
+  const byId = Object.fromEntries(data.dishes.map((d) => [d.id, d]));
+  assert.equal(heatVsLimit(byId['khao-soi-tofu'], scenario).kind, 'at');
+  assert.equal(heatVsLimit(byId['mango-sticky-rice'], scenario).text, '1 step gentler than your limit');
+  assert.equal(heatVsLimit(byId['som-tam'], scenario).text, '3 steps hotter than your limit');
+  assert.equal(heatVsLimit(byId['som-tam'], defaultNeeds()), null);
+});
+
+test('less spicy answer uses the heat scale', () => {
+  const khao = data.dishes.find((d) => d.id === 'khao-soi-tofu');
+  const less = answerQuestion(data, khao, 'Anything less spicy?', { fits: summarize(data, scenario).fits });
+  assert.match(less.answer, /has no heat, compared with pepper warm \(heat 1 of 4\)/);
 });

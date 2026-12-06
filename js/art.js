@@ -429,11 +429,11 @@ export function menuThumb() {
   const lines = [];
   for (let i = 0; i < 9; i++) {
     const y = 58 + i * 16;
-    lines.push(`<rect x="24" y="${y}" width="${70 + ((i * 37) % 50)}" height="6" rx="3" fill="#CFC6B8"/><rect x="146" y="${y}" width="18" height="6" rx="3" fill="#CFC6B8"/>`);
+    lines.push(`<rect x="24" y="${y}" width="${70 + ((i * 37) % 50)}" height="6" rx="1" fill="#CBBDA5"/><rect x="146" y="${y}" width="18" height="6" rx="1" fill="#CBBDA5"/>`);
   }
-  return `<svg viewBox="0 0 190 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="6" y="8" width="178" height="206" rx="6" fill="rgba(0,0,0,.12)"/><rect x="2" y="2" width="178" height="206" rx="6" fill="#FFFDF8" stroke="#E1D9CB"/><text x="91" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#3B342B">Baan Thai</text><rect x="58" y="42" width="66" height="2" fill="#B9AE9C"/>${lines.join('')}</svg>`;
+  return `<svg viewBox="0 0 190 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="8" y="8" width="178" height="206" rx="2" fill="rgba(30,25,18,.18)"/><rect x="2" y="2" width="178" height="206" rx="2" fill="#FBF7EF" stroke="#1E1912" stroke-width="1.5"/><text x="91" y="34" text-anchor="middle" font-family="'Young Serif', Georgia, serif" font-size="17" fill="#1E1912">Baan Thai</text><rect x="58" y="42" width="66" height="1.5" fill="#1E1912"/>${lines.join('')}</svg>`;
 }
 
 export function logoMark(size = 56) {
-  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="30" fill="var(--accent)"/><circle cx="32" cy="32" r="20" fill="none" stroke="#fff" stroke-width="3"/><path d="M26 38c0-9 6-15 14-16-1 9-6 15-14 16z" fill="#fff"/><path d="M26 38l8-9" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg>`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="2" y="2" width="60" height="60" rx="8" fill="#A3341B"/><path d="M12 32h40a20 18 0 0 1-40 0z" fill="#FBF7EF"/><rect x="22" y="50" width="20" height="4" rx="1" fill="#FBF7EF"/><path d="M30 26c-2-6 1-12 8-15 2-1 4 1 3 3-5 2-7 6-6 11z" fill="#FBF7EF"/><path d="M40 12c1-3 3-4 5-4" stroke="#FBF7EF" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`;
 }

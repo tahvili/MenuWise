@@ -1,14 +1,45 @@
 // Pure filtering, ranking and Q&A logic. No DOM access, so it runs in the
 // browser and in Node (see tests/logic.test.mjs).
 
+/**
+ * The MenuWise heat scale. "Mild" means different things in different
+ * kitchens, so every level is anchored to a food most people have tasted.
+ * A dish's `spice` (0-4) is a level on this scale.
+ */
+export const HEAT_SCALE = [
+  {
+    level: 0, name: 'No heat', anchor: 'cucumber', short: 'Cucumber', like: 'Like cucumber or plain rice',
+    feel: 'No burn at all.', menuWord: 'not spicy',
+  },
+  {
+    level: 1, name: 'Pepper warm', anchor: 'black pepper', short: 'Pepper', like: 'Like black pepper or fresh ginger',
+    feel: 'A gentle warmth that fades in seconds.', menuWord: 'mild',
+  },
+  {
+    level: 2, name: 'Sriracha kick', anchor: 'sriracha', short: 'Sriracha', like: 'Like a squeeze of sriracha',
+    feel: 'You notice it, but keep eating comfortably.', menuWord: 'medium',
+  },
+  {
+    level: 3, name: 'Jalapeño hot', anchor: 'fresh jalapeño', short: 'Jalapeño', like: 'Like slices of fresh jalapeño',
+    feel: 'Your lips tingle and you reach for water.', menuWord: 'spicy or hot',
+  },
+  {
+    level: 4, name: "Bird's-eye hot", anchor: "bird's-eye chili", short: "Bird's-eye", like: "Like Thai bird's-eye chili",
+    feel: 'A burn that builds. Most people need breaks.', menuWord: 'Thai hot',
+  },
+];
+export const HEAT_MAX = HEAT_SCALE.length - 1;
+
+/** The most heat a diner enjoys. `max` is a level on the heat scale. */
 export const SPICE_LEVELS = [
-  { id: 'none', label: 'None', max: 0, target: 0 },
-  { id: 'mild', label: 'Mild', max: 1, target: 1 },
-  { id: 'medium', label: 'Medium', max: 2, target: 2 },
-  { id: 'hot', label: 'Hot', max: 4, target: 3 },
+  { id: 'none', label: 'No heat', max: 0, target: 0 },
+  { id: 'mild', label: 'Pepper warm', max: 1, target: 1 },
+  { id: 'medium', label: 'Sriracha kick', max: 2, target: 2 },
+  { id: 'hot', label: 'Jalapeño hot', max: 3, target: 3 },
+  { id: 'any', label: 'Any heat', max: 4, target: 3 },
 ];
 
-export const SPICE_WORDS = ['No spice', 'Mild', 'Medium', 'Spicy', 'Very hot'];
+export const SPICE_WORDS = HEAT_SCALE.map((h) => h.name);
 export const PORTION_WORDS = { light: 'Light', regular: 'Regular', filling: 'Filling' };
 export const PORTION_LEVEL = { light: 1, regular: 2, filling: 3 };
 export const MAIN_SECTIONS = ['Noodles', 'Mains'];
@@ -17,11 +48,34 @@ export const BUDGET_MIN = 10;
 export const BUDGET_MAX = 50;
 
 export function defaultNeeds() {
-  return { diets: [], budget: BUDGET_MAX, spice: 'hot', likes: [], avoids: [] };
+  return { diets: [], budget: BUDGET_MAX, spice: 'any', likes: [], avoids: [] };
 }
 
 export function spiceLevel(id) {
   return SPICE_LEVELS.find((s) => s.id === id) || SPICE_LEVELS[SPICE_LEVELS.length - 1];
+}
+
+export function heat(level) {
+  return HEAT_SCALE[Math.max(0, Math.min(HEAT_MAX, level))];
+}
+
+/** "pepper warm (heat 1 of 4)", for use inside a sentence. */
+export function heatPhrase(level) {
+  return level === 0 ? 'no heat' : `${heat(level).name.toLowerCase()} (heat ${level} of ${HEAT_MAX})`;
+}
+
+/**
+ * How a dish's heat compares with the diner's own limit.
+ * Returns null when the diner hasn't set a limit.
+ */
+export function heatVsLimit(dish, needs) {
+  const lim = spiceLevel(needs.spice);
+  if (lim.id === 'any') return null;
+  const diff = dish.spice - lim.max;
+  const steps = (n) => `${n} ${n === 1 ? 'step' : 'steps'}`;
+  if (diff > 0) return { diff, kind: 'over', text: `${steps(diff)} hotter than your limit` };
+  if (diff === 0) return { diff, kind: 'at', text: dish.spice === 0 ? 'No heat, as you asked' : 'Right at your limit' };
+  return { diff, kind: 'under', text: `${steps(-diff)} gentler than your limit` };
 }
 
 function escapeRegExp(s) {
@@ -65,7 +119,7 @@ export function evaluateDish(dish, needs, options, { ignoreLikes = false } = {})
   if (dish.price > needs.budget) out.push(`Over your $${needs.budget} budget`);
 
   const level = spiceLevel(needs.spice);
-  if (dish.spice > level.max) out.push(`Spicier than ${level.label.toLowerCase()}`);
+  if (dish.spice > level.max) out.push(`Hotter than your limit (${level.label.toLowerCase()})`);
 
   for (const label of needs.avoids) {
     const opt = findOption(options.avoids, label);
@@ -161,7 +215,7 @@ export function loosenSuggestions(data, needs) {
   const idx = SPICE_LEVELS.findIndex((s) => s.id === needs.spice);
   if (idx >= 0 && idx < SPICE_LEVELS.length - 1) {
     const next = SPICE_LEVELS[idx + 1];
-    tryPatch(`Allow ${next.label.toLowerCase()} spice`, { spice: next.id });
+    tryPatch(next.id === 'any' ? 'Allow any heat' : `Allow up to ${next.label.toLowerCase()}`, { spice: next.id });
   }
   for (const d of needs.diets) {
     tryPatch(`Remove ${dietLabel(data.options, d)}`, { diets: needs.diets.filter((x) => x !== d) });
@@ -195,9 +249,7 @@ export function whyItFits(dish, needs, options) {
   const parts = [];
   const diets = needs.diets.filter((d) => dish.diet.includes(d)).map((d) => dietLabel(options, d).toLowerCase());
   if (diets.length) parts.push(diets.join(' and '));
-  if (needs.spice !== 'hot') {
-    parts.push(dish.spice === 0 ? 'not spicy' : `${SPICE_WORDS[dish.spice].toLowerCase()} (spice ${dish.spice} of 4)`);
-  }
+  if (needs.spice !== 'any') parts.push(heatPhrase(dish.spice));
   const likes = needs.likes.filter((l) => dishHasLike(dish, options, l)).map((l) => l.toLowerCase());
   if (likes.length) parts.push(`has ${likes.join(' and ')}`);
   if (needs.avoids.length) parts.push(`no ${needs.avoids.map((a) => a.toLowerCase()).join(' or ')}`);
@@ -282,11 +334,12 @@ function lessSpicyAnswer(data, dish, context) {
     (d) => d.id !== dish.id && d.spice < dish.spice,
   );
   if (dish.spice === 0) {
-    return { answer: `${dish.name} isn't spicy at all (spice 0 of 4).`, source: 'menu' };
+    return { answer: `${dish.name} has no heat at all (heat 0 of ${HEAT_MAX}).`, source: 'menu' };
   }
   if (!pool.length) {
+    const lower = heat(dish.spice - 1).name.toLowerCase();
     return {
-      answer: `Nothing that fits your needs is milder than ${dish.name}. You could ask for it "mild, please".`,
+      answer: `Nothing that fits your needs is gentler than ${dish.name}. You could ask for it ${lower} instead. Your order card shows how to say it.`,
       source: 'menu',
     };
   }
@@ -295,7 +348,7 @@ function lessSpicyAnswer(data, dish, context) {
   const sameKind = (d) => (isMain(d) === isMain(dish) ? 0 : 1);
   const pick = [...pool].sort((a, b) => sameKind(a) - sameKind(b) || a.spice - b.spice || a.price - b.price)[0];
   return {
-    answer: `Yes: ${pick.name} ($${pick.price}) is spice ${pick.spice} of 4, compared with ${dish.spice} for ${dish.name}.`,
+    answer: `Yes: ${pick.name} ($${pick.price}) ${pick.spice === 0 ? 'has no heat' : `is ${heatPhrase(pick.spice)}`}, compared with ${heatPhrase(dish.spice)} for ${dish.name}.`,
     source: 'menu',
     dishId: pick.id,
   };

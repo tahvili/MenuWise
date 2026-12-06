@@ -5,6 +5,13 @@
     "note": "Fictional restaurant. Sample data for the MenuWise prototype."
   },
   "options": {
+    "heatPhrases": [
+      { "level": 0, "native": "ไม่เผ็ด", "say": "mai phet" },
+      { "level": 1, "native": "เผ็ดนิดหน่อย", "say": "phet nit noi" },
+      { "level": 2, "native": "เผ็ดกลาง", "say": "phet klang" },
+      { "level": 3, "native": "เผ็ด", "say": "phet" },
+      { "level": 4, "native": "เผ็ดมาก", "say": "phet mak" }
+    ],
     "diets": [
       { "id": "vegetarian", "label": "Vegetarian" },
       { "id": "vegan", "label": "Vegan" },
@@ -39,7 +46,7 @@
     {
       "question": "Can I ask for it milder?",
       "keywords": ["make it mild", "tone down", "turn down", "adjust spice", "spice level"],
-      "answer": "Most stir-fries and curries are seasoned to order, so you can ask for \"mild, please\". Soups and curry pastes are made ahead and can only be toned down a little.",
+      "answer": "Most stir-fries and curries are seasoned to order, so you can ask for a lower step on the heat scale. Your order card shows how to say it. Soups and curry pastes are made ahead and can only be toned down a little.",
       "source": "estimated"
     }
   ],
@@ -83,7 +90,7 @@
         {
           "question": "Is the sauce spicy?",
           "keywords": ["spicy", "hot", "chili", "sauce"],
-          "answer": "No. The peanut sauce is sweet and nutty. 21 diners rated the spice as expected (none).",
+          "answer": "No heat (0 of 4). The peanut sauce is sweet and nutty, and 21 diners agree.",
           "source": "diners"
         },
         {
@@ -136,7 +143,7 @@
         {
           "question": "Is it spicy?",
           "keywords": ["spicy", "hot", "chili", "heat"],
-          "answer": "Barely. The sweet chili sauce is mostly sweet. Diners rated the spice as expected.",
+          "answer": "Barely: no heat (0 of 4) on the MenuWise scale. The sweet chili dip is mostly sweet, and diners agree.",
           "source": "diners"
         },
         {
@@ -185,7 +192,7 @@
         {
           "question": "How spicy is it?",
           "keywords": ["spicy", "hot", "chili", "heat"],
-          "answer": "Quite spicy: 3 out of 4. Diners say it is spicier than they expected.",
+          "answer": "Jalapeño hot (heat 3 of 4): your lips tingle and you reach for water. Diners say it's hotter than they expected.",
           "source": "diners"
         },
         {
@@ -247,7 +254,7 @@
         {
           "question": "How spicy is it?",
           "keywords": ["spicy", "hot", "chili", "heat"],
-          "answer": "Mild: 1 out of 4. The coconut milk softens the chili.",
+          "answer": "Pepper warm (heat 1 of 4), like black pepper. The coconut milk softens the chili.",
           "source": "diners"
         },
         {
@@ -307,7 +314,7 @@
         {
           "question": "How spicy is it?",
           "keywords": ["spicy", "hot", "chili", "heat"],
-          "answer": "Very spicy: 4 out of 4. Diners say it is even hotter than they expected.",
+          "answer": "Bird's-eye hot (heat 4 of 4), the top of the scale. Diners say it's even hotter than they expected.",
           "source": "diners"
         },
         {
@@ -355,7 +362,7 @@
         {
           "question": "How spicy is it?",
           "keywords": ["spicy", "hot", "chili", "heat"],
-          "answer": "Fairly spicy: 3 out of 4, which diners say is about what they expected.",
+          "answer": "Jalapeño hot (heat 3 of 4), which diners say is about what they expected.",
           "source": "diners"
         }
       ]
@@ -407,7 +414,7 @@
         {
           "question": "How spicy is it?",
           "keywords": ["spicy", "hot", "chili", "heat"],
-          "answer": "Mild. Chili flakes come on the side, and diners say it is milder than they expected.",
+          "answer": "Pepper warm (heat 1 of 4). Chili flakes come on the side, and diners say it's gentler than they expected.",
           "source": "diners"
         },
         {
@@ -461,7 +468,7 @@
         {
           "question": "How spicy is it?",
           "keywords": ["spicy", "hot", "chili", "heat"],
-          "answer": "Mild: just a little white pepper. Diners rated the spice as expected.",
+          "answer": "Pepper warm (heat 1 of 4): just a little white pepper. Diners agree.",
           "source": "diners"
         },
         {
@@ -517,7 +524,7 @@
         {
           "question": "How spicy is it?",
           "keywords": ["spicy", "hot", "chili", "heat"],
-          "answer": "Mild: 1 out of 4. Diners say it is milder than they expected, and chili oil comes on the side.",
+          "answer": "Pepper warm (heat 1 of 4), like black pepper. Diners say it's gentler than they expected, and chili oil comes on the side.",
           "source": "diners"
         },
         {
@@ -569,7 +576,7 @@
         {
           "question": "How spicy is it?",
           "keywords": ["spicy", "hot", "chili", "heat"],
-          "answer": "Mild: 1 out of 4.",
+          "answer": "Pepper warm (heat 1 of 4), like black pepper.",
           "source": "diners"
         }
       ]
@@ -608,7 +615,7 @@
         {
           "question": "How spicy is it?",
           "keywords": ["spicy", "hot", "chili", "heat"],
-          "answer": "Very spicy: 4 out of 4. Diners say it is hotter than they expected.",
+          "answer": "Bird's-eye hot (heat 4 of 4), the top of the scale. Diners say it's hotter than they expected.",
           "source": "diners"
         }
       ]
@@ -648,7 +655,7 @@
         {
           "question": "How spicy is it?",
           "keywords": ["spicy", "hot", "chili", "heat"],
-          "answer": "Spicy: 3 out of 4. Diners say it is hotter than they expected. You can ask for it mild.",
+          "answer": "Jalapeño hot (heat 3 of 4). Diners say it's hotter than they expected. You can ask for it pepper warm instead.",
           "source": "diners"
         }
       ]
@@ -687,7 +694,7 @@
         {
           "question": "How spicy is it?",
           "keywords": ["spicy", "hot", "chili", "heat"],
-          "answer": "Medium: 2 out of 4, but diners say it tastes milder than that.",
+          "answer": "Sriracha kick (heat 2 of 4), but diners say it tastes gentler than that.",
           "source": "diners"
         }
       ]
@@ -726,7 +733,7 @@
         {
           "question": "How spicy is it?",
           "keywords": ["spicy", "hot", "chili", "heat"],
-          "answer": "Medium: 2 out of 4.",
+          "answer": "Sriracha kick (heat 2 of 4): you notice it, but keep eating comfortably.",
           "source": "diners"
         }
       ]
@@ -778,7 +785,7 @@
         {
           "question": "How spicy is it?",
           "keywords": ["spicy", "hot", "chili", "heat"],
-          "answer": "Spicy: 3 out of 4. Diners say it is hotter than they expected.",
+          "answer": "Jalapeño hot (heat 3 of 4). Diners say it's hotter than they expected.",
           "source": "diners"
         }
       ]
@@ -819,7 +826,7 @@
         {
           "question": "How spicy is it?",
           "keywords": ["spicy", "hot", "chili", "heat"],
-          "answer": "Not spicy. The curry powder adds colour and flavour, not heat.",
+          "answer": "No heat (0 of 4). The curry powder adds colour and flavour, not heat.",
           "source": "diners"
         },
         {

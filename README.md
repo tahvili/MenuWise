@@ -37,12 +37,12 @@ The filtering, ranking and Q&A logic is plain JavaScript with no DOM access, tes
 npm test
 ```
 
-The tests check the scenario from the plan's appendix: Vegetarian, up to $25, Mild gives 7 dishes that fit (rows 1, 2, 7, 8, 9, 16, 18), 1 that needs checking (row 4), and the top 3 Tofu Pad Thai, Pad See Ew with Tofu, Khao Soi with Tofu.
+The tests check the scenario from the plan's appendix: Vegetarian, up to $25, Pepper warm gives 7 dishes that fit (rows 1, 2, 7, 8, 9, 16, 18), 1 that needs checking (row 4), and the top 3 Tofu Pad Thai, Pad See Ew with Tofu, Khao Soi with Tofu.
 
 ## The scenario path (for the video and evaluation)
 
 1. **Use sample menu** (or **Scan menu**) → 2-second "Reading menu" → **Looks right**
-2. Tap **Vegetarian**, set budget to **$25**, choose spice **Mild**. The counter shows "7 of 18 dishes fit + 1 needs checking".
+2. Tap **Vegetarian**, set budget to **$25**, choose heat **Pepper warm**. The counter shows "7 of 18 dishes fit + 1 needs checking".
 3. **Show my picks** → tap **Khao Soi with Tofu**
 4. **I'll have this** → the order card shows the line to read to the server.
 
@@ -68,7 +68,7 @@ The tests check the scenario from the plan's appendix: Vegetarian, up to $25, Mi
 |---|---|---|
 | F1 | Menu scan (simulated) | Done. Both buttons load the sample menu after 2 seconds |
 | F2 | Read-back confirmation | Done. *Looks right* / *Retake* |
-| F3 | One-screen needs setup | Done. Diet chips, $10–$50 slider with ±$1 buttons, spice level, ingredient chips with live counts, avoid chips, live "X of 18 fit" counter |
+| F3 | One-screen needs setup | Done. Diet chips, $10–$50 slider with ±$1 buttons, heat limit on the MenuWise heat scale, ingredient chips with live counts, avoid chips, live "X of 18 fit" counter |
 | F4 | Top 3 picks | Done. Photo, price, 3 tags, "Why it fits", *See all* |
 | F5 | Dish explanation page | Done |
 | F6 | Source labels | Done. *On menu*, *Diner reports (n)*, *Estimated, check with server*; tap any label for a one-line explanation |
@@ -87,10 +87,35 @@ The tests check the scenario from the plan's appendix: Vegetarian, up to $25, Mi
 
 - **Diet**: a dish fits if it lists the diet. If it is in `dietCheck` instead (looks vegetarian but probably has a hidden animal ingredient) it goes to **Needs checking**.
 - **Budget**: price at or under the slider value.
-- **Spice**: None = 0, Mild = 0–1, Medium = 0–2, Hot = any.
+- **Heat**: a dish fits if its level is at or under the diner's limit (see the heat scale below). *Any heat* allows every level.
 - **Avoid**: a dish with that ingredient on the menu or from diner reports is out. If the ingredient is only *estimated*, the dish moves to Needs checking.
 - **Ingredients you'd like**: narrows the list to dishes with at least one of the chosen ingredients. Each chip's count is how many dishes fit your other needs and contain it.
-- **Ranking**: mains first (Noodles and Mains sections), then closeness to the spice target (None 0, Mild 1, Medium 2, Hot 3), then lowest price, then menu order.
+- **Ranking**: mains first (Noodles and Mains sections), then closeness to the heat target (No heat 0, Pepper warm 1, Sriracha kick 2, Jalapeño hot 3, Any heat 3), then lowest price, then menu order.
+
+## The heat scale
+
+"Mild" means different things to different people and in different kitchens. A mild Thai curry can be hotter than a hot curry somewhere else. So MenuWise never uses words like *mild* or *hot* on their own. Every dish sits on one shared five-step scale, and each step is tied to a food most people have tasted:
+
+| Level | Name | Feels like | Menus often say |
+|---|---|---|---|
+| 0 | No heat | Cucumber or plain rice. No burn at all. | not spicy |
+| 1 | Pepper warm | Black pepper or fresh ginger. A gentle warmth that fades in seconds. | mild |
+| 2 | Sriracha kick | A squeeze of sriracha. You notice it, but keep eating comfortably. | medium |
+| 3 | Jalapeño hot | Slices of fresh jalapeño. Your lips tingle and you reach for water. | spicy or hot |
+| 4 | Bird's-eye hot | Thai bird's-eye chili. A burn that builds. Most people need breaks. | Thai hot |
+
+The same language is used everywhere:
+
+- **Your needs**: diners pick the most heat they enjoy by food, not by word.
+- **Dish page**: the dish is shown on the scale with the diner's own limit marked, plus a plain line such as "1 step gentler than your limit". Diner reports say whether the heat is gentler or hotter than its rating.
+- **Order card**: the request is said as a level ("heat at black pepper level"), with the restaurant's own phrase for it (`options.heatPhrases`, here in Thai with a romanised version to read aloud).
+- **Rating**: diners rate heat compared with its rating (gentler, about right, hotter), which keeps the scale honest over time.
+
+The scale lives in `HEAT_SCALE` in `js/logic.js`. Each dish's `spice` value is its level.
+
+## Design
+
+The app looks like a printed menu on warm paper: ink rules instead of floating cards, dish names and prices set in a serif with dotted leaders, a kitchen-ticket order card, and chili red as the only action colour. Body text is Atkinson Hyperlegible Next, made for low-vision readers. Headings use Young Serif. Both fonts are self-hosted in `fonts/` under the SIL Open Font License. All text colours meet WCAG AA on their backgrounds.
 
 ## Editing content
 
@@ -102,7 +127,7 @@ Everything is in `data/dishes.json`. Writers can edit it without touching code.
 | `menuDescription` | As printed |
 | `plainExplanation`, `familiarComparison` | One sentence each |
 | `diet`, `dietCheck` | Lists of `vegetarian`, `vegan`, `gluten-free` |
-| `spice`, `portion` | 0–4; `light` / `regular` / `filling` |
+| `spice`, `portion` | Heat level 0–4 on the heat scale; `light` / `regular` / `filling` |
 | `ingredients` | `{ "name", "source" }`, source is `menu`, `diners` or `estimated` |
 | `hiddenFlags` | `{ "ingredient", "question", "request" }` |
 | `photos` | Image paths, for example `"images/dishes/khao-soi-tofu-1.jpg"`. Up to 3. Leave empty to use the generated illustration |
