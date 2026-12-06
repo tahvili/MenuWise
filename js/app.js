@@ -517,7 +517,11 @@ function viewMenu() {
     tabs: 'menu',
     body: `<div class="screen">
       ${titleRowHTML('Menu')}
-      <p class="sub">${DATA.dishes.length} dishes · ${esc(DATA.restaurant.name)}</p>
+      <div class="place">
+        <span class="place-icon" aria-hidden="true">${ICONS.doc}</span>
+        <span class="place-text"><span class="place-name">${esc(DATA.restaurant.name)}</span><span class="place-sub">${DATA.dishes.length} dishes</span></span>
+        <button type="button" class="btn secondary small" data-action="change-menu">${ICONS.camera}New menu</button>
+      </div>
       <section class="section" style="margin-top:16px" aria-labelledby="h-pick">
         <h2 class="eyebrow" id="h-pick" style="margin-bottom:8px">Pick by ingredient</h2>
         <div class="chips scroll">${likeChips}</div>
@@ -1028,6 +1032,32 @@ function openHeatScale() {
   $('#heat-title').focus();
 }
 
+/* ---------- Current menu sheet ---------- */
+
+function openMenuSheet() {
+  sheetReturnFocus = document.activeElement;
+  els.sheet.innerHTML = `<div class="sheet-backdrop" data-action="close-ask"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+      <div class="grab" aria-hidden="true"></div>
+      <div class="sheet-head"><h2 id="menu-title" tabindex="-1">Current menu</h2>
+        <button type="button" class="icon-btn" data-action="close-ask" aria-label="Close">${ICONS.close}</button></div>
+      <div class="menu-sheet">
+        <div class="place">
+          <span class="place-icon" aria-hidden="true">${ICONS.doc}</span>
+          <span class="place-text"><span class="place-name">${esc(DATA.restaurant.name)}</span><span class="place-sub">${DATA.dishes.length} dishes · Sample menu</span></span>
+        </div>
+        <p class="muted">This prototype simulates scanning, so every scan loads this sample menu from a fictional Thai restaurant.</p>
+        <button type="button" class="btn primary block" data-action="change-menu">${ICONS.camera}Scan a different menu</button>
+        <p class="muted small-note">Your needs carry over to the new menu.</p>
+        <button type="button" class="btn ghost block" data-action="start-over">Start over and clear everything</button>
+      </div>
+    </div>`;
+  els.sheet.classList.add('open');
+  delete els.sheet.dataset.dish;
+  for (const el of [els.topbar, els.main, els.tabbar]) el.inert = true;
+  $('#menu-title').focus();
+}
+
 /* ---------- Toast ---------- */
 
 let toastTimer = null;
@@ -1102,7 +1132,7 @@ function mount(v) {
     els.topbar.hidden = false;
     els.topbar.innerHTML = `${v.back ? `<a class="icon-btn back" href="${esc(v.back)}" aria-label="${esc(v.backLabel || 'Back')}">${ICONS.back}</a>` : '<span class="nav-spacer"></span>'}
       <span class="title">${esc(v.title || '')}</span>
-      <span class="right"><button type="button" class="sample-pill" data-action="about-sample"><span>Sample menu</span></button>${v.right || ''}</span>`;
+      <span class="right"><button type="button" class="sample-pill" data-action="about-sample"><span>Sample menu</span><span class="visually-hidden">: change menu</span></button>${v.right || ''}</span>`;
   }
   els.main.innerHTML = v.body;
   els.topbar.classList.remove('scrolled');
@@ -1220,8 +1250,16 @@ const actions = {
     const n = Number(el.dataset.n) || 0;
     toast(`<strong>${esc(info.label(n))}</strong>: ${esc(info.explain(n))}`, 5000);
   },
-  'about-sample'() {
-    toast('<strong>Sample menu</strong>: this prototype simulates menu scanning and answers with sample data from a fictional restaurant.', 5000);
+  'about-sample'() { openMenuSheet(); },
+  'change-menu'() {
+    if (els.sheet.classList.contains('open')) closeAsk();
+    startTask();
+    toast('Prototype: the camera is simulated, so this loads the sample menu again.');
+    location.hash = '#/reading';
+  },
+  'start-over'() {
+    if (els.sheet.classList.contains('open')) closeAsk();
+    actions['reset-all']();
   },
   ask(el) { openAsk(el.dataset.id, el.dataset.q); },
   'heat-scale'() { openHeatScale(); },

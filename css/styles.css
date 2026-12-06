@@ -687,3 +687,16 @@ details.outs .rows .thumb { filter: grayscale(0.7); opacity: .85; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }
   .progress i { width: 100%; }
 }
+
+/* Current restaurant: on Menu and in the menu sheet */
+.place { display: flex; align-items: center; gap: 12px; background: var(--cell); border-radius: var(--r); padding: 10px 12px 10px 14px; margin-top: 8px; }
+.place-icon { flex: none; width: 40px; height: 40px; border-radius: 10px; background: #fbe9e5; color: #c9361c; display: grid; place-content: center; }
+.place-icon svg { width: 22px; height: 22px; }
+.place-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.place-name { font-size: 17px; font-weight: 600; line-height: 1.3; }
+.place-sub { font-size: 15px; color: var(--label-2); }
+.btn.small { flex: none; min-height: 44px; padding: 0 14px; font-size: 15px; gap: 5px; border-radius: 999px; }
+.btn.small svg { width: 17px; height: 17px; }
+.menu-sheet { display: flex; flex-direction: column; gap: 12px; padding: 4px 16px calc(8px + var(--safe-bottom)); }
+.menu-sheet .place { margin-top: 0; }
+.menu-sheet .small-note { font-size: 15px; margin-top: -4px; text-align: center; }
