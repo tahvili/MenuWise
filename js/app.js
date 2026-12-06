@@ -273,7 +273,10 @@ function viewStart() {
       <div class="actions">
         <button type="button" class="btn primary block" data-action="scan">${ICONS.camera} Scan menu</button>
         <button type="button" class="btn secondary block" data-action="scan" data-sample="1">${ICONS.doc} Use sample menu</button>
-        ${state.scanned ? '<button type="button" class="link-btn" style="justify-self:center" data-action="reset-all">Start over</button>' : ''}
+        ${state.scanned ? `<div class="start-links">
+          <a class="link-btn" href="#/menu">Back to ${esc(DATA.restaurant.name)}</a>
+          <button type="button" class="link-btn" data-action="reset-all">Start over</button>
+        </div>` : ''}
       </div>
       <p class="fine">Prototype: scanning uses a sample menu from ${esc(DATA.restaurant.name)}, a fictional Thai restaurant.</p>
     </div>`,
@@ -1047,7 +1050,7 @@ function openMenuSheet() {
           <span class="place-text"><span class="place-name">${esc(DATA.restaurant.name)}</span><span class="place-sub">${DATA.dishes.length} dishes · Sample menu</span></span>
         </div>
         <p class="muted">This prototype simulates scanning, so every scan loads this sample menu from a fictional Thai restaurant.</p>
-        <button type="button" class="btn primary block" data-action="change-menu">${ICONS.camera}Scan a different menu</button>
+        <button type="button" class="btn primary block" data-action="change-menu">${ICONS.camera}Choose a new menu</button>
         <p class="muted small-note">Your needs carry over to the new menu.</p>
         <button type="button" class="btn ghost block" data-action="start-over">Start over and clear everything</button>
       </div>
@@ -1253,9 +1256,7 @@ const actions = {
   'about-sample'() { openMenuSheet(); },
   'change-menu'() {
     if (els.sheet.classList.contains('open')) closeAsk();
-    startTask();
-    toast('Prototype: the camera is simulated, so this loads the sample menu again.');
-    location.hash = '#/reading';
+    location.hash = '#/';
   },
   'start-over'() {
     if (els.sheet.classList.contains('open')) closeAsk();
