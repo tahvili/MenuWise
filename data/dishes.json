@@ -1,0 +1,906 @@
+{
+  "restaurant": {
+    "name": "Baan Thai",
+    "cuisine": "Thai",
+    "note": "Fictional restaurant. Sample data for the MenuWise prototype."
+  },
+  "options": {
+    "diets": [
+      { "id": "vegetarian", "label": "Vegetarian" },
+      { "id": "vegan", "label": "Vegan" },
+      { "id": "gluten-free", "label": "Gluten-free" }
+    ],
+    "likes": [
+      { "label": "Tofu", "match": ["tofu"] },
+      { "label": "Mushroom", "match": ["mushroom", "mushrooms", "shiitake"] },
+      { "label": "Noodles", "match": ["noodles", "vermicelli"] },
+      { "label": "Rice", "match": ["jasmine rice", "sticky rice"] },
+      { "label": "Coconut", "match": ["coconut"] },
+      { "label": "Peanuts", "match": ["peanut", "peanuts"] },
+      { "label": "Egg", "match": ["egg"] }
+    ],
+    "avoids": [
+      { "label": "Nuts", "match": ["peanut", "peanuts", "cashew", "cashews"] },
+      { "label": "Egg", "match": ["egg"] },
+      { "label": "Coconut", "match": ["coconut"] },
+      { "label": "Fish sauce", "match": ["fish sauce"] },
+      { "label": "Shrimp", "match": ["shrimp", "dried shrimp", "shrimp paste"] },
+      { "label": "Mushroom", "match": ["mushroom", "mushrooms", "shiitake"] },
+      { "label": "Cilantro", "match": ["cilantro"] }
+    ]
+  },
+  "generalQa": [
+    {
+      "question": "Anything less spicy?",
+      "keywords": ["less spicy", "milder", "not spicy", "less hot", "mild"],
+      "answer": "__LESS_SPICY__",
+      "source": "menu"
+    },
+    {
+      "question": "Can I ask for it milder?",
+      "keywords": ["make it mild", "tone down", "turn down", "adjust spice", "spice level"],
+      "answer": "Most stir-fries and curries are seasoned to order, so you can ask for \"mild, please\". Soups and curry pastes are made ahead and can only be toned down a little.",
+      "source": "estimated"
+    }
+  ],
+  "dishes": [
+    {
+      "id": "fresh-spring-rolls",
+      "name": "Fresh Spring Rolls",
+      "price": 9,
+      "section": "Starters",
+      "menuDescription": "Rice paper, vermicelli, shiitake, lettuce, mint, peanut sauce",
+      "plainExplanation": "Cool, soft rolls of rice paper wrapped around noodles and crisp vegetables, served with a peanut dipping sauce.",
+      "familiarComparison": "Like a fresh salad rolled up in a soft, see-through wrap",
+      "diet": ["vegetarian", "vegan"],
+      "dietCheck": [],
+      "spice": 0,
+      "portion": "light",
+      "ingredients": [
+        { "name": "rice paper", "source": "menu" },
+        { "name": "rice vermicelli", "source": "menu" },
+        { "name": "shiitake mushroom", "source": "menu" },
+        { "name": "lettuce and mint", "source": "menu" },
+        { "name": "peanut sauce", "source": "menu" },
+        { "name": "carrot and cucumber", "source": "diners" },
+        { "name": "hoisin in the sauce (contains wheat)", "source": "estimated" }
+      ],
+      "hiddenFlags": [],
+      "photos": [],
+      "art": { "vessel": "plate", "items": ["springrolls", "sauce:#B97A3A", "herbs"] },
+      "diners": {
+        "reports": 21,
+        "reorderPct": 76,
+        "spiceVsExpected": "as expected",
+        "portionVsExpected": "smaller",
+        "notes": [
+          "Two rolls, cut in half. A starter, not a meal.",
+          "The peanut sauce is the best part.",
+          "Very fresh, lots of mint."
+        ]
+      },
+      "qa": [
+        {
+          "question": "Is the sauce spicy?",
+          "keywords": ["spicy", "hot", "chili", "sauce"],
+          "answer": "No. The peanut sauce is sweet and nutty. 21 diners rated the spice as expected (none).",
+          "source": "diners"
+        },
+        {
+          "question": "Is it enough for a meal?",
+          "keywords": ["enough", "meal", "portion", "size", "big", "filling", "hungry"],
+          "answer": "Probably not. Diners say it is two rolls cut in half, smaller than they expected. Pair it with a noodle dish.",
+          "source": "diners"
+        },
+        {
+          "question": "Is there fish sauce?",
+          "keywords": ["fish sauce", "fish", "vegan", "vegetarian"],
+          "answer": "The menu lists a peanut sauce. Peanut dips are usually made with hoisin, not fish sauce, so this is likely vegetarian.",
+          "source": "estimated"
+        }
+      ]
+    },
+    {
+      "id": "crispy-tofu-bites",
+      "name": "Crispy Tofu Bites",
+      "price": 10,
+      "section": "Starters",
+      "menuDescription": "Fried tofu, sweet chili sauce, crushed peanuts",
+      "plainExplanation": "Cubes of tofu fried until crisp outside and soft inside, with a sweet, barely spicy chili dip.",
+      "familiarComparison": "Like tofu nuggets with a sweet chili ketchup",
+      "diet": ["vegetarian", "vegan"],
+      "dietCheck": [],
+      "spice": 0,
+      "portion": "light",
+      "ingredients": [
+        { "name": "tofu", "source": "menu" },
+        { "name": "sweet chili sauce", "source": "menu" },
+        { "name": "crushed peanuts", "source": "menu" },
+        { "name": "rice-flour batter", "source": "estimated" }
+      ],
+      "hiddenFlags": [],
+      "photos": [],
+      "art": { "vessel": "plate", "items": ["tofufried", "sauce:#D9502B", "peanuts", "herbs"] },
+      "diners": {
+        "reports": 17,
+        "reorderPct": 71,
+        "spiceVsExpected": "as expected",
+        "portionVsExpected": "as expected",
+        "notes": [
+          "Crispy and not greasy.",
+          "The dip is sweet, with only a little heat.",
+          "Good to share while you wait."
+        ]
+      },
+      "qa": [
+        {
+          "question": "Is it spicy?",
+          "keywords": ["spicy", "hot", "chili", "heat"],
+          "answer": "Barely. The sweet chili sauce is mostly sweet. Diners rated the spice as expected.",
+          "source": "diners"
+        },
+        {
+          "question": "Can I have it without peanuts?",
+          "keywords": ["peanut", "nut", "allergy", "without"],
+          "answer": "The peanuts are sprinkled on top, so they can usually be left off. Tell your server if it is an allergy.",
+          "source": "estimated"
+        }
+      ]
+    },
+    {
+      "id": "tom-yum-shrimp",
+      "name": "Tom Yum Soup with Shrimp",
+      "price": 12,
+      "section": "Starters",
+      "menuDescription": "Hot and sour broth, shrimp, lemongrass, mushrooms, chili",
+      "plainExplanation": "A hot and sour clear soup with shrimp, flavoured with lemongrass and lime.",
+      "familiarComparison": "Like hot-and-sour soup, but brighter and more lemony",
+      "diet": ["gluten-free"],
+      "dietCheck": [],
+      "spice": 3,
+      "portion": "light",
+      "ingredients": [
+        { "name": "shrimp", "source": "menu" },
+        { "name": "lemongrass", "source": "menu" },
+        { "name": "mushrooms", "source": "menu" },
+        { "name": "chili", "source": "menu" },
+        { "name": "lime and galangal", "source": "diners" },
+        { "name": "fish sauce", "source": "estimated" }
+      ],
+      "hiddenFlags": [],
+      "photos": [],
+      "art": { "vessel": "bowl", "base": "#D9662B", "items": ["shrimp", "mushroom", "chili", "herbs", "lime"] },
+      "diners": {
+        "reports": 19,
+        "reorderPct": 68,
+        "spiceVsExpected": "spicier",
+        "portionVsExpected": "as expected",
+        "notes": [
+          "Spicier than I expected, in a good way.",
+          "Very sour. Have water nearby.",
+          "Four shrimp in my bowl."
+        ]
+      },
+      "qa": [
+        {
+          "question": "How spicy is it?",
+          "keywords": ["spicy", "hot", "chili", "heat"],
+          "answer": "Quite spicy: 3 out of 4. Diners say it is spicier than they expected.",
+          "source": "diners"
+        },
+        {
+          "question": "Is there fish sauce?",
+          "keywords": ["fish sauce", "fish"],
+          "answer": "Almost certainly. Tom yum is normally seasoned with fish sauce.",
+          "source": "estimated"
+        }
+      ]
+    },
+    {
+      "id": "tom-kha-tofu",
+      "name": "Tom Kha with Tofu",
+      "price": 12,
+      "section": "Starters",
+      "menuDescription": "Coconut soup, tofu, mushrooms, galangal, lime leaf",
+      "plainExplanation": "A creamy, gently sour coconut soup with tofu and mushrooms, fragrant with ginger-like galangal.",
+      "familiarComparison": "Like a light coconut chowder with a squeeze of lime",
+      "diet": ["gluten-free"],
+      "dietCheck": ["vegetarian", "vegan"],
+      "spice": 1,
+      "portion": "light",
+      "ingredients": [
+        { "name": "coconut milk", "source": "menu" },
+        { "name": "tofu", "source": "menu" },
+        { "name": "mushrooms", "source": "menu" },
+        { "name": "galangal", "source": "menu" },
+        { "name": "lime leaf", "source": "menu" },
+        { "name": "cilantro", "source": "diners" },
+        { "name": "fish sauce", "source": "estimated" }
+      ],
+      "hiddenFlags": [
+        {
+          "ingredient": "fish sauce",
+          "question": "Can this be made without fish sauce?",
+          "request": "no fish sauce, please"
+        }
+      ],
+      "photos": [],
+      "art": { "vessel": "bowl", "base": "#F0E1BC", "items": ["tofu", "mushroom", "herbs", "chili:2"] },
+      "diners": {
+        "reports": 3,
+        "reorderPct": 67,
+        "spiceVsExpected": "as expected",
+        "portionVsExpected": "smaller",
+        "notes": [
+          "I asked for no fish sauce and they used soy sauce instead.",
+          "Creamy and comforting, only a little heat."
+        ]
+      },
+      "qa": [
+        {
+          "question": "Is there fish sauce?",
+          "keywords": ["fish sauce", "fish", "vegetarian", "vegan"],
+          "answer": "Probably. The menu doesn't say, but tom kha is usually seasoned with fish sauce. One diner says the kitchen left it out when asked.",
+          "source": "estimated"
+        },
+        {
+          "question": "How spicy is it?",
+          "keywords": ["spicy", "hot", "chili", "heat"],
+          "answer": "Mild: 1 out of 4. The coconut milk softens the chili.",
+          "source": "diners"
+        },
+        {
+          "question": "Is it a full meal?",
+          "keywords": ["meal", "portion", "size", "enough", "filling", "big"],
+          "answer": "It is a starter-sized bowl. Diners say it is smaller than they expected.",
+          "source": "diners"
+        }
+      ]
+    },
+    {
+      "id": "som-tam",
+      "name": "Som Tam Papaya Salad",
+      "price": 13,
+      "section": "Starters",
+      "menuDescription": "Green papaya, tomato, long beans, peanuts, lime, chili",
+      "plainExplanation": "A crunchy, very spicy and sour salad of shredded green papaya pounded with lime and chili.",
+      "familiarComparison": "Like a sharp, fiery coleslaw without the mayo",
+      "diet": ["gluten-free"],
+      "dietCheck": ["vegetarian", "vegan"],
+      "spice": 4,
+      "portion": "light",
+      "ingredients": [
+        { "name": "green papaya", "source": "menu" },
+        { "name": "tomato", "source": "menu" },
+        { "name": "long beans", "source": "menu" },
+        { "name": "peanuts", "source": "menu" },
+        { "name": "lime and chili", "source": "menu" },
+        { "name": "fish sauce", "source": "estimated" },
+        { "name": "dried shrimp", "source": "estimated" }
+      ],
+      "hiddenFlags": [
+        {
+          "ingredient": "fish sauce",
+          "question": "Can this be made without fish sauce?",
+          "request": "no fish sauce, please"
+        },
+        {
+          "ingredient": "dried shrimp",
+          "question": "Does the salad have dried shrimp in it?",
+          "request": "no dried shrimp, please"
+        }
+      ],
+      "photos": [],
+      "art": { "vessel": "plate", "items": ["papaya", "tomato", "beans", "peanuts", "chili:6"] },
+      "diners": {
+        "reports": 9,
+        "reorderPct": 56,
+        "spiceVsExpected": "spicier",
+        "portionVsExpected": "as expected",
+        "notes": [
+          "Extremely hot. Ask for one chili if you're unsure.",
+          "Crunchy and refreshing between the heat."
+        ]
+      },
+      "qa": [
+        {
+          "question": "How spicy is it?",
+          "keywords": ["spicy", "hot", "chili", "heat"],
+          "answer": "Very spicy: 4 out of 4. Diners say it is even hotter than they expected.",
+          "source": "diners"
+        },
+        {
+          "question": "Is there fish sauce?",
+          "keywords": ["fish sauce", "fish", "shrimp", "vegetarian", "vegan"],
+          "answer": "Very likely. Som tam is traditionally dressed with fish sauce and often has dried shrimp. Ask your server.",
+          "source": "estimated"
+        }
+      ]
+    },
+    {
+      "id": "larb-gai",
+      "name": "Larb Gai",
+      "price": 16,
+      "section": "Starters",
+      "menuDescription": "Minced chicken, toasted rice, mint, shallot, lime, chili",
+      "plainExplanation": "A warm salad of minced chicken tossed with lime, fresh herbs and nutty toasted rice powder.",
+      "familiarComparison": "Like a zesty filling for chicken lettuce wraps",
+      "diet": ["gluten-free"],
+      "dietCheck": [],
+      "spice": 3,
+      "portion": "regular",
+      "ingredients": [
+        { "name": "minced chicken", "source": "menu" },
+        { "name": "toasted rice powder", "source": "menu" },
+        { "name": "mint and shallot", "source": "menu" },
+        { "name": "lime and chili", "source": "menu" },
+        { "name": "lettuce cups", "source": "diners" },
+        { "name": "fish sauce", "source": "estimated" }
+      ],
+      "hiddenFlags": [],
+      "photos": [],
+      "art": { "vessel": "plate", "items": ["lettuce", "mince", "herbs", "chili:4"] },
+      "diners": {
+        "reports": 11,
+        "reorderPct": 73,
+        "spiceVsExpected": "as expected",
+        "portionVsExpected": "bigger",
+        "notes": [
+          "Big enough to be a light meal.",
+          "Bright and sour, lots of herbs."
+        ]
+      },
+      "qa": [
+        {
+          "question": "How spicy is it?",
+          "keywords": ["spicy", "hot", "chili", "heat"],
+          "answer": "Fairly spicy: 3 out of 4, which diners say is about what they expected.",
+          "source": "diners"
+        }
+      ]
+    },
+    {
+      "id": "tofu-pad-thai",
+      "name": "Tofu Pad Thai",
+      "price": 18,
+      "section": "Noodles",
+      "menuDescription": "Rice noodles, tofu, egg, bean sprouts, peanuts, tamarind",
+      "plainExplanation": "Stir-fried rice noodles in a sweet and tangy tamarind sauce with tofu, egg and crunchy peanuts.",
+      "familiarComparison": "Like a sweet-and-sour lo mein topped with peanuts",
+      "diet": ["vegetarian"],
+      "dietCheck": [],
+      "spice": 1,
+      "portion": "filling",
+      "ingredients": [
+        { "name": "rice noodles", "source": "menu" },
+        { "name": "tofu", "source": "menu" },
+        { "name": "egg", "source": "menu" },
+        { "name": "bean sprouts", "source": "menu" },
+        { "name": "peanuts", "source": "menu" },
+        { "name": "tamarind sauce", "source": "menu" },
+        { "name": "lime wedge", "source": "diners" },
+        { "name": "chili flakes on the side", "source": "diners" },
+        { "name": "soy sauce (contains wheat)", "source": "estimated" }
+      ],
+      "hiddenFlags": [],
+      "photos": [],
+      "art": { "vessel": "plate", "items": ["noodles:#E8C07A", "tofu", "egg", "sprouts", "peanuts", "lime"] },
+      "diners": {
+        "reports": 38,
+        "reorderPct": 84,
+        "spiceVsExpected": "milder",
+        "portionVsExpected": "as expected",
+        "notes": [
+          "Chili flakes come on the side, so you choose the heat.",
+          "Big plate. I took half home.",
+          "Sweeter than I expected."
+        ]
+      },
+      "qa": [
+        {
+          "question": "Is there fish sauce?",
+          "keywords": ["fish sauce", "fish", "vegetarian"],
+          "answer": "The tofu version is listed as vegetarian and uses a soy and tamarind sauce. If you're strict, ask the server to confirm.",
+          "source": "menu"
+        },
+        {
+          "question": "How spicy is it?",
+          "keywords": ["spicy", "hot", "chili", "heat"],
+          "answer": "Mild. Chili flakes come on the side, and diners say it is milder than they expected.",
+          "source": "diners"
+        },
+        {
+          "question": "Can I have it vegan?",
+          "keywords": ["vegan", "egg", "without egg", "no egg"],
+          "answer": "It has egg. Stir-fries are cooked to order, so asking for no egg usually works.",
+          "source": "estimated"
+        },
+        {
+          "question": "Can I have it without peanuts?",
+          "keywords": ["peanut", "nut", "allergy"],
+          "answer": "The peanuts are sprinkled on top, so they can be left off. Tell your server if it is an allergy.",
+          "source": "estimated"
+        }
+      ]
+    },
+    {
+      "id": "pad-see-ew-tofu",
+      "name": "Pad See Ew with Tofu",
+      "price": 18,
+      "section": "Noodles",
+      "menuDescription": "Wide rice noodles, tofu, Chinese broccoli, egg, sweet soy",
+      "plainExplanation": "Wide, chewy rice noodles stir-fried with tofu, greens and egg in a dark, slightly sweet soy sauce.",
+      "familiarComparison": "Like a smoky, wide-noodle chow mein",
+      "diet": ["vegetarian"],
+      "dietCheck": [],
+      "spice": 1,
+      "portion": "filling",
+      "ingredients": [
+        { "name": "wide rice noodles", "source": "menu" },
+        { "name": "tofu", "source": "menu" },
+        { "name": "Chinese broccoli", "source": "menu" },
+        { "name": "egg", "source": "menu" },
+        { "name": "sweet soy sauce (contains wheat)", "source": "menu" },
+        { "name": "garlic and white pepper", "source": "diners" }
+      ],
+      "hiddenFlags": [],
+      "photos": [],
+      "art": { "vessel": "plate", "items": ["widenoodles:#8B5A2E", "tofu", "greens", "egg"] },
+      "diners": {
+        "reports": 24,
+        "reorderPct": 79,
+        "spiceVsExpected": "as expected",
+        "portionVsExpected": "as expected",
+        "notes": [
+          "Smoky and savoury, not spicy at all.",
+          "Good if you don't like sweet sauces."
+        ]
+      },
+      "qa": [
+        {
+          "question": "How spicy is it?",
+          "keywords": ["spicy", "hot", "chili", "heat"],
+          "answer": "Mild: just a little white pepper. Diners rated the spice as expected.",
+          "source": "diners"
+        },
+        {
+          "question": "Is there oyster or fish sauce?",
+          "keywords": ["fish sauce", "oyster", "fish", "vegetarian"],
+          "answer": "The tofu version is listed as vegetarian and made with sweet soy sauce.",
+          "source": "menu"
+        }
+      ]
+    },
+    {
+      "id": "khao-soi-tofu",
+      "name": "Khao Soi with Tofu",
+      "price": 19,
+      "section": "Noodles",
+      "menuDescription": "Egg noodles, tofu, curry broth, pickled mustard greens",
+      "plainExplanation": "A mild, creamy curry noodle soup from northern Thailand.",
+      "familiarComparison": "Like ramen in a coconut curry broth",
+      "diet": ["vegetarian"],
+      "dietCheck": [],
+      "spice": 1,
+      "portion": "filling",
+      "ingredients": [
+        { "name": "egg noodles", "source": "menu" },
+        { "name": "tofu", "source": "menu" },
+        { "name": "coconut curry broth", "source": "menu" },
+        { "name": "pickled mustard greens", "source": "menu" },
+        { "name": "crispy fried noodles on top", "source": "diners" },
+        { "name": "shallots and lime on the side", "source": "diners" },
+        { "name": "chili oil on the side", "source": "estimated" }
+      ],
+      "hiddenFlags": [],
+      "photos": [],
+      "art": { "vessel": "bowl", "base": "#DE9533", "items": ["noodles:#F3D488", "tofu", "crispy", "greens", "lime"] },
+      "diners": {
+        "reports": 14,
+        "reorderPct": 82,
+        "spiceVsExpected": "milder",
+        "portionVsExpected": "as expected",
+        "notes": [
+          "Rich and creamy, barely spicy. Add the chili oil if you want heat.",
+          "The crispy noodles on top are great.",
+          "Plenty for a full meal."
+        ]
+      },
+      "qa": [
+        {
+          "question": "Is there fish sauce?",
+          "keywords": ["fish sauce", "fish", "vegetarian", "shrimp"],
+          "answer": "The tofu khao soi is listed as vegetarian; the broth is coconut milk and curry paste. If you're strict, ask the server to confirm the curry paste.",
+          "source": "menu"
+        },
+        {
+          "question": "How spicy is it?",
+          "keywords": ["spicy", "hot", "chili", "heat"],
+          "answer": "Mild: 1 out of 4. Diners say it is milder than they expected, and chili oil comes on the side.",
+          "source": "diners"
+        },
+        {
+          "question": "Is it a soup?",
+          "keywords": ["soup", "broth", "liquid", "eat it", "how do i eat"],
+          "answer": "Yes. It comes in a deep bowl of curry broth. Eat it with a spoon and chopsticks or a fork.",
+          "source": "diners"
+        },
+        {
+          "question": "Is it filling?",
+          "keywords": ["filling", "portion", "size", "enough", "meal", "big"],
+          "answer": "Yes. Diners rate it filling, about what they expected for a main.",
+          "source": "diners"
+        }
+      ]
+    },
+    {
+      "id": "beef-pad-see-ew",
+      "name": "Beef Pad See Ew",
+      "price": 23,
+      "section": "Noodles",
+      "menuDescription": "Wide rice noodles, sliced beef, Chinese broccoli, egg, sweet soy",
+      "plainExplanation": "Wide rice noodles stir-fried with tender beef, greens and egg in a dark, slightly sweet soy sauce.",
+      "familiarComparison": "Like a beef chow fun",
+      "diet": [],
+      "dietCheck": [],
+      "spice": 1,
+      "portion": "filling",
+      "ingredients": [
+        { "name": "wide rice noodles", "source": "menu" },
+        { "name": "sliced beef", "source": "menu" },
+        { "name": "Chinese broccoli", "source": "menu" },
+        { "name": "egg", "source": "menu" },
+        { "name": "sweet soy sauce (contains wheat)", "source": "menu" },
+        { "name": "oyster sauce", "source": "estimated" }
+      ],
+      "hiddenFlags": [],
+      "photos": [],
+      "art": { "vessel": "plate", "items": ["widenoodles:#7C4A22", "beef", "greens"] },
+      "diners": {
+        "reports": 15,
+        "reorderPct": 80,
+        "spiceVsExpected": "as expected",
+        "portionVsExpected": "as expected",
+        "notes": ["Generous with the beef.", "Not spicy."]
+      },
+      "qa": [
+        {
+          "question": "How spicy is it?",
+          "keywords": ["spicy", "hot", "chili", "heat"],
+          "answer": "Mild: 1 out of 4.",
+          "source": "diners"
+        }
+      ]
+    },
+    {
+      "id": "drunken-noodles-shrimp",
+      "name": "Drunken Noodles with Shrimp",
+      "price": 24,
+      "section": "Noodles",
+      "menuDescription": "Wide rice noodles, shrimp, holy basil, chili, peppers",
+      "plainExplanation": "A fiery stir-fry of wide rice noodles with shrimp, peppers and peppery holy basil.",
+      "familiarComparison": "Like a very spicy shrimp chow fun with lots of basil",
+      "diet": [],
+      "dietCheck": [],
+      "spice": 4,
+      "portion": "filling",
+      "ingredients": [
+        { "name": "wide rice noodles", "source": "menu" },
+        { "name": "shrimp", "source": "menu" },
+        { "name": "holy basil", "source": "menu" },
+        { "name": "chili", "source": "menu" },
+        { "name": "bell peppers", "source": "menu" },
+        { "name": "fish sauce and oyster sauce", "source": "estimated" }
+      ],
+      "hiddenFlags": [],
+      "photos": [],
+      "art": { "vessel": "plate", "items": ["widenoodles:#9A5C2C", "shrimp", "basil", "chili:6", "peppers"] },
+      "diners": {
+        "reports": 12,
+        "reorderPct": 75,
+        "spiceVsExpected": "spicier",
+        "portionVsExpected": "as expected",
+        "notes": ["Seriously hot.", "Lots of basil flavour."]
+      },
+      "qa": [
+        {
+          "question": "How spicy is it?",
+          "keywords": ["spicy", "hot", "chili", "heat"],
+          "answer": "Very spicy: 4 out of 4. Diners say it is hotter than they expected.",
+          "source": "diners"
+        }
+      ]
+    },
+    {
+      "id": "basil-tofu",
+      "name": "Basil Tofu (Pad Krapow)",
+      "price": 19,
+      "section": "Mains",
+      "menuDescription": "Tofu, holy basil, chili, garlic, green beans, jasmine rice",
+      "plainExplanation": "Tofu stir-fried hot and fast with garlic, chili and peppery holy basil, served over rice.",
+      "familiarComparison": "Like a spicy, garlicky tofu stir-fry over rice",
+      "diet": ["vegetarian"],
+      "dietCheck": [],
+      "spice": 3,
+      "portion": "regular",
+      "ingredients": [
+        { "name": "tofu", "source": "menu" },
+        { "name": "holy basil", "source": "menu" },
+        { "name": "chili and garlic", "source": "menu" },
+        { "name": "green beans", "source": "menu" },
+        { "name": "jasmine rice", "source": "menu" },
+        { "name": "soy sauce (contains wheat)", "source": "estimated" }
+      ],
+      "hiddenFlags": [],
+      "photos": [],
+      "art": { "vessel": "plate", "items": ["rice", "tofu", "basil", "beans", "chili:5"] },
+      "diners": {
+        "reports": 10,
+        "reorderPct": 70,
+        "spiceVsExpected": "spicier",
+        "portionVsExpected": "as expected",
+        "notes": ["Hotter than it looks.", "Great garlic flavour."]
+      },
+      "qa": [
+        {
+          "question": "How spicy is it?",
+          "keywords": ["spicy", "hot", "chili", "heat"],
+          "answer": "Spicy: 3 out of 4. Diners say it is hotter than they expected. You can ask for it mild.",
+          "source": "diners"
+        }
+      ]
+    },
+    {
+      "id": "veg-massaman",
+      "name": "Vegetable Massaman Curry",
+      "price": 20,
+      "section": "Mains",
+      "menuDescription": "Potato, carrot, onion, peanuts, coconut massaman curry, rice",
+      "plainExplanation": "A rich, mildly sweet coconut curry with potato and peanuts, warm with cinnamon and cardamom.",
+      "familiarComparison": "Like a coconut-based vegetable stew with warm spices",
+      "diet": ["vegetarian", "vegan"],
+      "dietCheck": ["gluten-free"],
+      "spice": 2,
+      "portion": "filling",
+      "ingredients": [
+        { "name": "potato and carrot", "source": "menu" },
+        { "name": "onion", "source": "menu" },
+        { "name": "peanuts", "source": "menu" },
+        { "name": "coconut massaman curry", "source": "menu" },
+        { "name": "jasmine rice", "source": "menu" },
+        { "name": "cinnamon and cardamom", "source": "diners" }
+      ],
+      "hiddenFlags": [],
+      "photos": [],
+      "art": { "vessel": "bowl", "base": "#C47F38", "items": ["potato", "carrot", "peanuts", "siderice"] },
+      "diners": {
+        "reports": 13,
+        "reorderPct": 85,
+        "spiceVsExpected": "milder",
+        "portionVsExpected": "bigger",
+        "notes": ["Comforting and rich.", "Medium heat at most.", "Huge portion with rice."]
+      },
+      "qa": [
+        {
+          "question": "How spicy is it?",
+          "keywords": ["spicy", "hot", "chili", "heat"],
+          "answer": "Medium: 2 out of 4, but diners say it tastes milder than that.",
+          "source": "diners"
+        }
+      ]
+    },
+    {
+      "id": "panang-chicken",
+      "name": "Panang Chicken Curry",
+      "price": 21,
+      "section": "Mains",
+      "menuDescription": "Chicken, thick panang curry, coconut, lime leaf, rice",
+      "plainExplanation": "Chicken in a thick, rich red curry with coconut and lime leaf, served with rice.",
+      "familiarComparison": "Like a thicker, nuttier red curry",
+      "diet": ["gluten-free"],
+      "dietCheck": [],
+      "spice": 2,
+      "portion": "regular",
+      "ingredients": [
+        { "name": "chicken", "source": "menu" },
+        { "name": "panang curry paste", "source": "menu" },
+        { "name": "coconut milk", "source": "menu" },
+        { "name": "lime leaf", "source": "menu" },
+        { "name": "jasmine rice", "source": "menu" },
+        { "name": "fish sauce and shrimp paste", "source": "estimated" }
+      ],
+      "hiddenFlags": [],
+      "photos": [],
+      "art": { "vessel": "bowl", "base": "#BF4E28", "items": ["chicken", "herbs", "chili:3", "siderice"] },
+      "diners": {
+        "reports": 16,
+        "reorderPct": 81,
+        "spiceVsExpected": "as expected",
+        "portionVsExpected": "as expected",
+        "notes": ["Thick, rich sauce.", "Medium spicy."]
+      },
+      "qa": [
+        {
+          "question": "How spicy is it?",
+          "keywords": ["spicy", "hot", "chili", "heat"],
+          "answer": "Medium: 2 out of 4.",
+          "source": "diners"
+        }
+      ]
+    },
+    {
+      "id": "tofu-green-curry",
+      "name": "Tofu Green Curry",
+      "price": 22,
+      "section": "Mains",
+      "menuDescription": "Tofu, green curry, Thai eggplant, basil, coconut, rice",
+      "plainExplanation": "Tofu and Thai eggplant in a fragrant, spicy green coconut curry, served with rice.",
+      "familiarComparison": "Like a spicier, herby cousin of a coconut korma",
+      "diet": ["gluten-free"],
+      "dietCheck": ["vegetarian", "vegan"],
+      "spice": 3,
+      "portion": "regular",
+      "ingredients": [
+        { "name": "tofu", "source": "menu" },
+        { "name": "green curry paste", "source": "menu" },
+        { "name": "Thai eggplant", "source": "menu" },
+        { "name": "Thai basil", "source": "menu" },
+        { "name": "coconut milk", "source": "menu" },
+        { "name": "jasmine rice", "source": "menu" },
+        { "name": "shrimp paste in the curry paste", "source": "estimated" }
+      ],
+      "hiddenFlags": [
+        {
+          "ingredient": "shrimp paste",
+          "question": "Is the curry paste made without shrimp paste?",
+          "request": "curry paste without shrimp paste, please"
+        }
+      ],
+      "photos": [],
+      "art": { "vessel": "bowl", "base": "#9AB46A", "items": ["tofu", "eggplant", "basil", "chili:4", "siderice"] },
+      "diners": {
+        "reports": 8,
+        "reorderPct": 75,
+        "spiceVsExpected": "spicier",
+        "portionVsExpected": "as expected",
+        "notes": ["Hotter than red curry here.", "Server said the paste is bought in, so they couldn't confirm."]
+      },
+      "qa": [
+        {
+          "question": "Is there shrimp paste?",
+          "keywords": ["shrimp", "paste", "fish", "vegetarian", "vegan"],
+          "answer": "Possibly. Green curry paste is often made with shrimp paste, and the menu doesn't say. Ask your server.",
+          "source": "estimated"
+        },
+        {
+          "question": "How spicy is it?",
+          "keywords": ["spicy", "hot", "chili", "heat"],
+          "answer": "Spicy: 3 out of 4. Diners say it is hotter than they expected.",
+          "source": "diners"
+        }
+      ]
+    },
+    {
+      "id": "pineapple-fried-rice",
+      "name": "Pineapple Fried Rice with Tofu",
+      "price": 17,
+      "section": "Mains",
+      "menuDescription": "Jasmine rice, tofu, pineapple, cashews, egg, curry powder",
+      "plainExplanation": "Fried rice with tofu, sweet pineapple and cashews, lightly seasoned with yellow curry powder.",
+      "familiarComparison": "Like a sweet, golden egg fried rice",
+      "diet": ["vegetarian"],
+      "dietCheck": [],
+      "spice": 0,
+      "portion": "filling",
+      "ingredients": [
+        { "name": "jasmine rice", "source": "menu" },
+        { "name": "tofu", "source": "menu" },
+        { "name": "pineapple", "source": "menu" },
+        { "name": "cashews", "source": "menu" },
+        { "name": "egg", "source": "menu" },
+        { "name": "curry powder", "source": "menu" },
+        { "name": "raisins", "source": "diners" },
+        { "name": "soy sauce (contains wheat)", "source": "estimated" }
+      ],
+      "hiddenFlags": [],
+      "photos": [],
+      "art": { "vessel": "plate", "items": ["friedrice:#E5BF55", "pineapple", "tofu", "cashews", "herbs"] },
+      "diners": {
+        "reports": 20,
+        "reorderPct": 74,
+        "spiceVsExpected": "as expected",
+        "portionVsExpected": "bigger",
+        "notes": ["Sweet and not spicy at all.", "Huge portion.", "Has raisins, which the menu doesn't mention."]
+      },
+      "qa": [
+        {
+          "question": "How spicy is it?",
+          "keywords": ["spicy", "hot", "chili", "heat"],
+          "answer": "Not spicy. The curry powder adds colour and flavour, not heat.",
+          "source": "diners"
+        },
+        {
+          "question": "Is there fish sauce?",
+          "keywords": ["fish sauce", "fish", "vegetarian"],
+          "answer": "The tofu version is listed as vegetarian and seasoned with soy sauce.",
+          "source": "menu"
+        }
+      ]
+    },
+    {
+      "id": "whole-fried-fish",
+      "name": "Whole Fried Fish",
+      "price": 34,
+      "section": "Mains",
+      "menuDescription": "Crispy whole fish, three-flavour sauce, herbs, rice",
+      "plainExplanation": "A whole fish fried until crisp and topped with a sweet, sour and spicy sauce. Made for sharing.",
+      "familiarComparison": "Like fish and chips, Thai-style, with a sweet chili glaze",
+      "diet": [],
+      "dietCheck": ["gluten-free"],
+      "spice": 2,
+      "portion": "filling",
+      "ingredients": [
+        { "name": "whole fish", "source": "menu" },
+        { "name": "three-flavour sauce", "source": "menu" },
+        { "name": "herbs", "source": "menu" },
+        { "name": "jasmine rice", "source": "menu" },
+        { "name": "fish sauce", "source": "estimated" }
+      ],
+      "hiddenFlags": [],
+      "photos": [],
+      "art": { "vessel": "platter", "items": ["fish", "herbs", "chili:4", "lime"] },
+      "diners": {
+        "reports": 2,
+        "reorderPct": 100,
+        "spiceVsExpected": "as expected",
+        "portionVsExpected": "bigger",
+        "notes": ["Enough for two people."]
+      },
+      "qa": [
+        {
+          "question": "Is it enough for two?",
+          "keywords": ["two", "share", "portion", "size", "big"],
+          "answer": "One diner says it fed two people, but only 2 diners have rated it.",
+          "source": "diners"
+        }
+      ]
+    },
+    {
+      "id": "mango-sticky-rice",
+      "name": "Mango Sticky Rice",
+      "price": 9,
+      "section": "Desserts",
+      "menuDescription": "Sweet sticky rice, fresh mango, coconut cream",
+      "plainExplanation": "Warm, sweet sticky rice with ripe mango slices and a drizzle of salty-sweet coconut cream.",
+      "familiarComparison": "Like rice pudding with fresh mango",
+      "diet": ["vegetarian", "vegan", "gluten-free"],
+      "dietCheck": [],
+      "spice": 0,
+      "portion": "light",
+      "ingredients": [
+        { "name": "sticky rice", "source": "menu" },
+        { "name": "fresh mango", "source": "menu" },
+        { "name": "coconut cream", "source": "menu" },
+        { "name": "toasted sesame seeds", "source": "diners" }
+      ],
+      "hiddenFlags": [],
+      "photos": [],
+      "art": { "vessel": "plate", "items": ["stickyrice", "mango", "drizzle"] },
+      "diners": {
+        "reports": 45,
+        "reorderPct": 91,
+        "spiceVsExpected": "as expected",
+        "portionVsExpected": "as expected",
+        "notes": ["Save room for this.", "The mango was perfectly ripe."]
+      },
+      "qa": [
+        {
+          "question": "Is it vegan?",
+          "keywords": ["vegan", "dairy", "milk"],
+          "answer": "Yes. It uses coconut cream, not dairy.",
+          "source": "menu"
+        }
+      ]
+    }
+  ]
+}

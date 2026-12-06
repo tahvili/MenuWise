@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MenuWise: prototype</title>
+  <meta name="description" content="MenuWise prototype: understand an unfamiliar menu and pick a dish that fits your diet, budget and spice level.">
+  <meta name="theme-color" content="#faf7f2">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="stage">
+    <div class="device" id="device">
+      <div class="app" id="app">
+        <header class="topbar" id="topbar"></header>
+        <main class="main" id="main" tabindex="-1"></main>
+        <nav class="tabbar" id="tabbar" aria-label="Main sections" hidden></nav>
+        <div class="sheet-layer" id="sheet"></div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <aside class="desk-note" aria-label="About this prototype">
+      <h2>MenuWise prototype</h2>
+      <p>A clickable phone prototype. Menu scanning and chat answers are simulated with a sample menu from a fictional Thai restaurant, Baan Thai.</p>
+      <div class="task">
+        <p class="eyebrow">Scenario</p>
+        <p>You're vegetarian, have $25, and want something not too spicy. Find a dish and order it.</p>
+      </div>
+      <p>Open this page on a phone for the full-screen version.</p>
+      <button class="btn secondary" type="button" data-action="reset-all">Restart prototype</button>
+    </aside>
+  </div>
+
+  <noscript><p style="padding:24px">MenuWise needs JavaScript to run.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
