@@ -39,6 +39,9 @@ const ICONS = {
   up: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h4V9H2zm20-11a2 2 0 0 0-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1.1L13.2 1 6.6 7.6C6.2 8 6 8.5 6 9v10a2 2 0 0 0 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7.1c.1-.2.2-.5.2-.7z" fill="currentColor"/></svg>',
   down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3h-4v12h4zM2 14a2 2 0 0 0 2 2h6.3l-1 4.6v.3c0 .4.2.8.4 1.1l1.1 1 6.6-6.6c.4-.4.6-.9.6-1.4V5a2 2 0 0 0-2-2H7c-.8 0-1.5.5-1.8 1.2l-3 7.1c-.1.2-.2.5-.2.7z" fill="currentColor"/></svg>',
   info: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z" fill="currentColor"/></svg>',
+  filter: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  people: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm0 2c-3.3 0-7 1.7-7 4.5V20h14v-2.5C16 14.7 12.3 13 9 13zm7.5-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm1 2.1c1.9.6 4.5 1.8 4.5 4.4V20h-4v-2.5c0-1.7-.9-3.2-2.3-4.3.6-.1 1.2-.1 1.8-.1z" fill="currentColor"/></svg>',
+  leaf: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C10 4 4 9 4 16c0 1.4.3 2.6.8 3.6C7 13 11 10 15 9c-4 2-7.4 5.6-9 11 1 .4 2.2.6 3.5.6C16 20.6 20 14 20 4z" fill="currentColor"/></svg>',
   bowl: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0zM8 7c0-2 2-2 2-4M12 7c0-2 2-2 2-4M16 7c0-2 2-2 2-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
 };
 
@@ -113,7 +116,8 @@ function needsAreDefault() {
   return !n.diets.length && n.budget >= BUDGET_MAX && n.spice === 'any' && !n.likes.length && !n.avoids.length;
 }
 
-function needsSummaryHTML() {
+/** Page title with a "Filters" button showing how many filters are on. */
+function titleRowHTML(h1) {
   const n = state.needs;
   const parts = [];
   if (n.diets.length) parts.push(n.diets.map((d) => dietLabel(DATA.options, d)).join(', '));
@@ -121,7 +125,12 @@ function needsSummaryHTML() {
   parts.push(n.spice === 'any' ? 'Any heat' : `${spiceLevel(n.spice).label} at most`);
   if (n.likes.length) parts.push(`With ${n.likes.join(' or ').toLowerCase()}`);
   if (n.avoids.length) parts.push(`No ${n.avoids.join(', ').toLowerCase()}`);
-  return `<div class="needs-bar"><p class="txt"><span class="visually-hidden">Your needs: </span><strong>${parts.map(esc).join(' · ')}</strong></p><a class="btn ghost" href="#/needs">Edit</a></div>`;
+  const count = n.diets.length + (n.budget < BUDGET_MAX ? 1 : 0) + (n.spice !== 'any' ? 1 : 0) + n.likes.length + n.avoids.length;
+  const summary = count ? `${count} on: ${parts.join(', ')}` : 'none on';
+  return `<div class="title-row">
+    <h1 tabindex="-1">${esc(h1)}</h1>
+    <a class="filter-btn ${count ? 'on' : ''}" href="#/needs">${ICONS.filter}<span>Filters</span>${count ? `<span class="filter-count" aria-hidden="true">${count}</span>` : ''}<span class="visually-hidden">, ${esc(summary)}</span></a>
+  </div>`;
 }
 
 /* ---------- Shared pieces ---------- */
@@ -134,10 +143,20 @@ function photoHTML(dish, variant = 0, { note = true } = {}) {
   return `${dishArt(dish, variant)}<span class="visually-hidden">Illustration of ${esc(dish.name)}</span>${note ? '<span class="img-note" aria-hidden="true">Sample image</span>' : ''}`;
 }
 
-/** Four pips; the first `level` are lit. Colour comes from the level. */
+const CHILI_SVG = '<path d="M15.6 5.2c2.6-.3 4.6 1.8 4.3 4.5-.7 6-6.9 11.7-14.6 12.8-1 .1-1.4-1.1-.6-1.7 4.6-3.1 6.6-7.1 7.6-10.9.6-2.4 1.4-4.4 3.3-4.7z" fill="currentColor"/><path d="M13.6 6.6c1.3-1.6 4-1.9 5.6-.5M16.4 5.3c-.2-1.5.4-2.8 1.9-3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
+const BOWL_SVG = '<path d="M2.5 11.2h19v1.2c0 4.3-3.5 7.6-7.8 7.6h-3.4c-4.3 0-7.8-3.3-7.8-7.6zM9 20.6h6V22H9zM6.8 10.2c.3-2.6 2.6-4.4 5.2-4.4s4.9 1.8 5.2 4.4z" fill="currentColor"/>';
+
+/** Four chilies; the first `level` are lit, coloured by level. Size follows font-size. */
 function heatPips(level) {
-  return `<span class="pips h${level}" aria-hidden="true">${[1, 2, 3, 4].map((i) => `<i class="${i <= level ? 'on' : ''}"></i>`).join('')}</span>`;
+  return `<span class="pips h${level}" aria-hidden="true">${[1, 2, 3, 4].map((i) => `<svg viewBox="0 0 24 24" class="${i <= level ? 'on' : ''}">${CHILI_SVG}</svg>`).join('')}</span>`;
 }
+
+/** Three bowls; the first `level` are filled (1 light, 2 regular, 3 filling). */
+function bowlsHTML(level) {
+  return `<span class="bowls" aria-hidden="true">${[1, 2, 3].map((i) => `<svg viewBox="0 0 24 24" class="${i <= level ? 'on' : ''}">${BOWL_SVG}</svg>`).join('')}</span>`;
+}
+
+const PORTION_NOTE = { light: 'A snack or side', regular: 'A regular meal', filling: 'A big, full meal' };
 
 /** How to say a heat level to the server, from the restaurant's own phrases. */
 function heatSay(level) {
@@ -150,6 +169,10 @@ function tagsHTML(dish) {
       if (t.kind === 'spice') {
         return `<li class="tag spice">${heatPips(t.level)}<span class="visually-hidden">Heat ${t.level} of ${HEAT_MAX}: </span>${esc(t.text)}</li>`;
       }
+      if (t.kind === 'portion') {
+        return `<li class="tag portion"><svg viewBox="0 0 24 24" aria-hidden="true">${BOWL_SVG}</svg>${esc(t.text)}</li>`;
+      }
+      if (t.kind === 'diet') return `<li class="tag diet">${ICONS.leaf}${esc(t.text)}</li>`;
       return `<li class="tag ${t.kind}">${esc(t.text)}</li>`;
     })
     .join('')}</ul>`;
@@ -295,7 +318,7 @@ function viewNeeds() {
         ${heatPips(s.max)}
         <span class="hp-text">
           <span class="hp-name">${esc(any ? 'Any heat' : h.name)}</span>
-          <span class="hp-like">${esc(any ? "Every level, up to bird's-eye chili." : `${h.like}. ${h.feel}`)}</span>
+          <span class="hp-like">${esc(any ? "Every level, up to bird's-eye chili" : h.like)}</span>
           ${any ? '' : `<span class="hp-menu">Menus often say “${esc(h.menuWord)}”</span>`}
         </span>
       </label>`;
@@ -435,8 +458,7 @@ function viewPicks() {
     title: DATA.restaurant.name,
     tabs: 'picks',
     body: `<div class="screen">
-      ${needsSummaryHTML()}
-      <h1 tabindex="-1">${top.length === 1 ? 'Your top pick' : top.length ? `Your top ${top.length}` : 'Your top picks'}</h1>
+      ${titleRowHTML(top.length === 1 ? 'Your top pick' : top.length ? `Your top ${top.length}` : 'Your top picks')}
       <p class="sub" style="margin-bottom:16px">${top.length ? 'Ranked by how well they fit. Tap a dish to see what it is.' : ''}</p>
       ${body}
     </div>`,
@@ -455,7 +477,7 @@ function viewMenu() {
 
   const fitsLabel = needsAreDefault() ? `All dishes (${s.fits.length})` : `Fits your needs (${s.fits.length})`;
   const fitsHTML = s.fits.length
-    ? `<ul class="rows">${s.fits.map((d) => `<li>${rowHTML(d, { note: needsAreDefault() ? d.section : whyItFits(d, n, DATA.options) })}</li>`).join('')}</ul>`
+    ? `<ul class="rows">${s.fits.map((d) => `<li>${rowHTML(d)}</li>`).join('')}</ul>`
     : emptyHTML();
 
   const checksHTML = s.checks.length
@@ -476,8 +498,7 @@ function viewMenu() {
     title: DATA.restaurant.name,
     tabs: 'menu',
     body: `<div class="screen">
-      ${needsSummaryHTML()}
-      <h1 tabindex="-1">Menu</h1>
+      ${titleRowHTML('Menu')}
       <p class="sub">${DATA.dishes.length} dishes · ${esc(DATA.restaurant.name)}</p>
       <section class="section" style="margin-top:16px" aria-labelledby="h-pick">
         <h2 class="eyebrow" id="h-pick" style="margin-bottom:8px">Pick by ingredient</h2>
@@ -530,6 +551,13 @@ function viewSaved() {
 }
 
 // S9 Compare
+/** A short "doesn't fit" reason for narrow places. */
+function shortReason(r) {
+  if (/^Hotter/.test(r)) return 'Too hot';
+  if (/budget/.test(r)) return 'Over budget';
+  return r;
+}
+
 function viewCompare() {
   const dishes = state.compareSel.map((id) => byId[id]).filter(Boolean).slice(0, 3);
   if (dishes.length < 2) {
@@ -537,29 +565,34 @@ function viewCompare() {
   }
   const nCols = dishes.length;
   const minPrice = Math.min(...dishes.map((d) => d.price));
+  const cheapest = dishes.filter((d) => d.price === minPrice).length === 1 ? minPrice : null;
   const stats = dishes.map((d) => dinerStats(d, state.ratings[d.id]));
-  const maxReorder = Math.max(...stats.map((s) => (s.reports >= 3 ? s.reorderPct : 0)));
-  const row = (label, cells) => `<div class="clabel">${esc(label)}</div><div class="crow">${cells.join('')}</div>`;
-  const mini = (kind, on, total) => `<div class="mini ${kind}" aria-hidden="true">${[...Array(total)].map((_, i) => `<i class="${i < on ? 'on' : ''}"></i>`).join('')}</div>`;
+  const rated = stats.filter((s) => s.reports >= 3).map((s) => s.reorderPct);
+  const maxReorder = rated.length > 1 ? Math.max(...rated) : null;
+  const showFit = !needsAreDefault();
 
-  const grid = `
-    <div class="crow first">${dishes.map((d) => `<div><div class="cimg">${photoHTML(d, 0, { note: false })}</div></div>`).join('')}</div>
-    <div class="crow">${dishes.map((d) => `<div class="cname"><a href="#/dish/${d.id}">${esc(d.name)}</a></div>`).join('')}</div>
-    ${row('Price', dishes.map((d) => `<div class="cell ${d.price === minPrice ? 'best' : ''}">$${d.price}${d.price === minPrice ? ' <span class="visually-hidden">(lowest)</span>' : ''}</div>`))}
-    ${row('Heat', dishes.map((d) => `<div class="cell">${esc(heat(d.spice).name)}${mini(`spice h${d.spice}`, d.spice, 4)}</div>`))}
-    ${row('Portion', dishes.map((d) => `<div class="cell">${PORTION_WORDS[d.portion]}${mini('portion', PORTION_LEVEL[d.portion], 3)}</div>`))}
-    ${row('Diet', dishes.map((d) => `<div class="cell">${esc(dishTags(d, state.needs, DATA.options)[0].text)}</div>`))}
-    ${row('Diners', dishes.map((d, i) => {
-      const st = stats[i];
-      if (!st.reports) return '<div class="cell muted">No reports</div>';
-      const best = st.reports >= 3 && st.reorderPct === maxReorder;
-      return `<div class="cell ${best ? 'best' : ''}">${st.reorderPct}% would reorder<div class="muted" style="font-size:14px">${plural(st.reports, 'report')}</div></div>`;
-    }))}
-    ${row('Your needs', dishes.map((d) => {
-      const ev = evaluateDish(d, state.needs, DATA.options);
-      return `<div class="cell">${ev.status === 'fit' ? 'Fits' : ev.status === 'check' ? 'Needs checking' : esc(ev.out[0])}</div>`;
-    }))}
-    <div class="crow" style="border-top:1px solid var(--line);padding-top:12px">${dishes.map((d) => `<button type="button" class="btn primary cbtn" data-action="choose" data-id="${d.id}" aria-label="I'll have ${esc(d.name)}">I'll have this</button>`).join('')}</div>`;
+  const col = (d, i) => {
+    const st = stats[i];
+    const ev = evaluateDish(d, state.needs, DATA.options);
+    const diet = dishTags(d, state.needs, DATA.options)[0];
+    const fit = ev.status === 'fit' ? `<p class="cmp-fit fit">${ICONS.check}<span>Fits you</span></p>`
+      : ev.status === 'check' ? `<p class="cmp-fit check">${ICONS.warn}<span>Check first</span></p>`
+        : `<p class="cmp-fit out">${ICONS.cross}<span>${esc(shortReason(ev.out[0]))}</span></p>`;
+    const liked = st.reports >= 3 && st.reorderPct === maxReorder;
+    return `<article class="cmp-col" aria-labelledby="cmp-${d.id}">
+      <div class="cmp-photo">${photoHTML(d, 0, { note: false })}</div>
+      <h2 class="cmp-name" id="cmp-${d.id}"><a href="#/dish/${d.id}">${esc(d.name)}</a></h2>
+      <p class="cmp-price">$${d.price}${d.price === cheapest ? '<span class="cmp-best">Lowest price</span>' : ''}</p>
+      ${showFit ? fit : '<span></span>'}
+      <div class="cmp-attr"><p class="cmp-label">Heat</p>${heatPips(d.spice)}<p>${esc(heat(d.spice).name)}</p></div>
+      <div class="cmp-attr"><p class="cmp-label">Portion</p>${bowlsHTML(PORTION_LEVEL[d.portion])}<p>${esc(PORTION_WORDS[d.portion])}</p></div>
+      <div class="cmp-attr"><p class="cmp-label">Diet</p><p class="cmp-diet ${diet.kind}">${diet.kind === 'diet' ? ICONS.leaf : ''}${esc(diet.text)}</p></div>
+      <div class="cmp-attr"><p class="cmp-label">Diners</p>${st.reports
+        ? `<p class="cmp-big">${st.reorderPct}%</p><p class="muted">would reorder</p><p class="cmp-small">${plural(st.reports, 'report')}</p>${liked ? '<span class="cmp-best">Most liked</span>' : ''}`
+        : '<p class="muted">No reports yet</p>'}</div>
+      <button type="button" class="btn primary cbtn" data-action="choose" data-id="${d.id}" aria-label="I'll have ${esc(d.name)}">Choose</button>
+    </article>`;
+  };
 
   return {
     title: 'Compare',
@@ -567,8 +600,7 @@ function viewCompare() {
     tabs: 'saved',
     body: `<div class="screen">
       <h1 tabindex="-1" class="visually-hidden">Compare ${nCols} dishes</h1>
-      <p class="sub" style="margin:0 0 12px">Side by side. Best value in each row is in green.</p>
-      <div class="compare" style="--n:${nCols}">${grid}</div>
+      <div class="cmp cols-${nCols}">${dishes.map(col).join('')}</div>
     </div>`,
   };
 }
@@ -608,29 +640,30 @@ function viewDish(id) {
 
   const h = heat(d.spice);
   const vs = heatVsLimit(d, state.needs);
-  const limit = spiceLevel(state.needs.spice);
-  const spiceMeter = `<div class="meter heat">
-    <div class="mhead"><span class="mlabel">Heat</span>${srcHTML(fsrc.src, fsrc.n)}</div>
-    <p class="heat-name">${esc(h.name)} <span class="heat-num">${d.spice} of ${HEAT_MAX}</span></p>
-    <p class="heat-like">${esc(h.like)}. ${esc(h.feel)}</p>
-    <ol class="heat-scale" aria-label="Heat scale">${HEAT_SCALE.map((x) => {
-      const here = x.level === d.spice;
-      const isLimit = vs && x.level === limit.max;
-      return `<li class="hs h${x.level} ${x.level <= d.spice ? 'fill' : ''} ${here ? 'here' : ''} ${isLimit ? 'limit' : ''}" ${here ? 'aria-current="true"' : ''}>
-        <i></i><span>${esc(x.short)}</span>${here ? '<span class="visually-hidden"> (this dish)</span>' : ''}${isLimit ? '<b class="limit-tag">Your limit</b>' : ''}
-      </li>`;
-    }).join('')}</ol>
-    ${vs ? `<p class="heat-vs ${vs.kind}">${esc(vs.text)}${vs.kind === 'at' && d.spice === 0 ? '' : ` (${esc(limit.label.toLowerCase())})`}.</p>` : ''}
-    ${stats.reports >= 3 && d.diners.spiceVsExpected ? `<p class="diner-note">Diners say the heat ${esc(heatVsText(d.diners.spiceVsExpected))}.</p>` : ''}
-    <button type="button" class="link-btn" data-action="heat-scale">How the heat scale works</button>
+  const dinersSay = stats.reports >= 3;
+  const heatDiners = { milder: 'Gentler than rated', spicier: 'Hotter than rated', 'as expected': 'As rated' }[d.diners.spiceVsExpected];
+  const portionDiners = d.diners.portionVsExpected === 'as expected' ? 'As expected'
+    : d.diners.portionVsExpected ? `${d.diners.portionVsExpected.charAt(0).toUpperCase()}${d.diners.portionVsExpected.slice(1)} than expected` : '';
+  const dinerLine = (text) => (dinersSay && text ? `<p class="tile-diners">${ICONS.people}<span><span class="visually-hidden">Diners say: </span>${esc(text)}</span></p>` : '');
+  let heatStatus = '';
+  if (vs) {
+    const label = vs.kind === 'over' ? 'Above your limit' : vs.kind === 'at' ? 'At your limit' : 'Under your limit';
+    heatStatus = `<p class="tile-status ${vs.kind}">${vs.kind === 'over' ? ICONS.warn : ICONS.check}<span>${esc(label)}</span></p>`;
+  }
+  const heatTile = `<div class="tile heat-tile">
+    <p class="tile-label">Heat</p>
+    ${heatPips(d.spice)}
+    <p class="tile-value">${esc(h.name)}<span class="visually-hidden">, heat ${d.spice} of ${HEAT_MAX}</span></p>
+    <p class="tile-sub">${esc(h.like)}</p>
+    ${heatStatus}
+    ${dinerLine(heatDiners)}
   </div>`;
-
-  const portionLevel = PORTION_LEVEL[d.portion];
-  const portionMeter = `<div class="meter portion">
-    <div class="mhead"><span class="mlabel">Portion</span>${srcHTML(fsrc.src, fsrc.n)}</div>
-    <div class="bar" role="img" aria-label="Portion: ${PORTION_WORDS[d.portion]}">${[1, 2, 3].map((i) => `<i class="${i <= portionLevel ? 'on' : ''}"></i>`).join('')}</div>
-    <div class="scale">${Object.keys(PORTION_WORDS).map((k) => `<span class="${k === d.portion ? 'mval' : ''}">${PORTION_WORDS[k]}</span>`).join('')}</div>
-    ${stats.reports >= 3 && d.diners.portionVsExpected ? `<p class="diner-note">Diners say: ${esc(vsText(d.diners.portionVsExpected))}</p>` : ''}
+  const portionTile = `<div class="tile portion-tile">
+    <p class="tile-label">Portion</p>
+    ${bowlsHTML(PORTION_LEVEL[d.portion])}
+    <p class="tile-value">${esc(PORTION_WORDS[d.portion])}</p>
+    <p class="tile-sub">${esc(PORTION_NOTE[d.portion])}</p>
+    ${dinerLine(portionDiners)}
   </div>`;
 
   const ingredients = `<ul class="ingredients">${d.ingredients.map((i) => `<li><span class="iname">${esc(i.name)}</span>${srcHTML(i.source, i.source === 'diners' ? stats.reports : 0)}</li>`).join('')}</ul>`;
@@ -678,8 +711,9 @@ function viewDish(id) {
       ${flags}
 
       <section class="dsec" aria-labelledby="h-meters">
-        <div class="dsec-title"><h2 id="h-meters">Heat and portion</h2></div>
-        <div class="meters">${spiceMeter}${portionMeter}</div>
+        <div class="dsec-title"><h2 id="h-meters">Heat and portion</h2>${srcHTML(fsrc.src, fsrc.n)}</div>
+        <div class="tiles">${heatTile}${portionTile}</div>
+        <button type="button" class="link-btn" data-action="heat-scale">How the heat scale works</button>
       </section>
 
       <section class="dsec" aria-labelledby="h-ingr">
@@ -1042,6 +1076,8 @@ function route() {
 
 function mount(v) {
   // Top bar
+  // On the start screen the photo runs under the status bar, so its text turns white
+  $('#device').classList.toggle('status-on-photo', v.topbar === false);
   if (v.topbar === false) {
     els.topbar.hidden = true;
   } else {

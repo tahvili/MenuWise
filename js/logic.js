@@ -240,7 +240,7 @@ export function dishTags(dish, needs, options) {
   return [
     diet,
     { text: SPICE_WORDS[dish.spice], kind: 'spice', level: dish.spice },
-    { text: PORTION_WORDS[dish.portion], kind: 'plain' },
+    { text: `${PORTION_WORDS[dish.portion]} portion`, kind: 'portion', level: PORTION_LEVEL[dish.portion] },
   ];
 }
 

@@ -77,7 +77,7 @@ The tests check the scenario from the plan's appendix: Vegetarian, up to $25, Pe
 | F9 | Persistent navigation | Done. Picks, Menu and Saved tabs on every screen after the menu is confirmed; back on a dish returns to the list you came from |
 | F10 | Order card | Done. Line to read to the server, optional requests, *Show it larger* |
 | F11 | Ask a question | Done. Suggested chips, text box, keyword-matched scripted answers with source labels, fallback reply |
-| F12 | Save and compare | Done. Heart a dish, tick 2–3 on Saved, compare price, spice, portion, diet, diner rating |
+| F12 | Save and compare | Done. Heart a dish, tick 2–3 on Saved, then compare them as side-by-side cards: price (lowest marked), fit, heat, portion, diet, % who'd reorder (most liked marked), and a Choose button |
 | F13 | Ingredient chips on Menu | Done. "Pick by ingredient" row with counts |
 | F14 | One-tap post-meal rating | Done. Thumbs, spice and portion chips, *Skip*; feeds the What diners say block |
 | F15 | Empty and edge states | Done. Zero matches suggests which filter to loosen; "Only 2 diners have rated this" for thin data |
@@ -117,58 +117,6 @@ The scale lives in `HEAT_SCALE` in `js/logic.js`. Each dish's `spice` value is i
 
 The app follows native phone conventions so it feels like a real app, not a mock-up: the phone's own system font, grey grouped backgrounds with white sections, a navigation bar whose title appears as the large heading scrolls away, a bottom tab bar, and chat bubbles for questions. Blue is used only for things you can tap. Other colour carries meaning: the heat ramp, green for dishes that fit, amber for "check with your server", red for things to avoid. All text colours meet WCAG AA on their backgrounds.
 
-## Editing content
-
-Everything is in `data/dishes.json`. Writers can edit it without touching code.
-
-| Field | Notes |
-|---|---|
-| `id`, `name`, `price`, `section` | `section` is Starters, Noodles, Mains or Desserts |
-| `menuDescription` | As printed |
-| `plainExplanation`, `familiarComparison` | One sentence each |
-| `diet`, `dietCheck` | Lists of `vegetarian`, `vegan`, `gluten-free` |
-| `spice`, `portion` | Heat level 0–4 on the heat scale; `light` / `regular` / `filling` |
-| `ingredients` | `{ "name", "source" }`, source is `menu`, `diners` or `estimated` |
-| `hiddenFlags` | `{ "ingredient", "question", "request" }` |
-| `photos` | Image paths, for example `"images/dishes/khao-soi-tofu-1.jpg"`. Up to 3. Leave empty to use the generated illustration |
-| `photoNote` | Optional. One sentence shown under the gallery when the photos differ from the dish |
-| `art` | The generated illustration used when `photos` is empty |
-| `diners` | `{ reports, reorderPct, spiceVsExpected, portionVsExpected, notes[] }` |
-| `qa` | `{ question, answer, source, keywords[] }` for the Ask sheet |
-
-The chip lists for diets, liked ingredients and avoided ingredients are in `options` at the top of the file.
-
-### Photos
-
-Each dish has 1 to 3 licensed stock photos from Magnific (Freepik) in `images/dishes/`, labelled *Stock photo* on screen. They stand in for the photos diners would share in the real product. The first photo in a dish's `photos` array is the card photo. The dish gallery shows up to 3, and *What diners say* shows the rest as thumbnails. Sources, photographers and licence terms are in [CREDITS.md](CREDITS.md).
-
-When a photo doesn't match the dish exactly (for example, it shows chicken instead of tofu), `photoNote` explains this under the gallery. A dish with an empty `photos` array falls back to the generated illustration, labelled *Sample image*.
-
-To swap a photo, replace the file (4:3, about 1200 × 900 JPEG) or edit the `photos` array.
-
-## Instrumentation
-
-Open the browser console. When a participant taps *Scan menu* or *Use sample menu*, a timer starts. When they tap *I'll have this*, MenuWise logs the time in seconds, the number of taps and the screens visited, for example:
-
-```
-[MenuWise] Reached "I'll have this" (Khao Soi with Tofu) in 41.3 s with 9 taps across 5 screens.
-```
-
-All results for the session are also in `window.MenuWiseMetrics`. Post-meal ratings are logged too.
-
-## Resetting
-
-State (needs, saved dishes, ratings) is kept in the browser's `localStorage` so a refresh doesn't lose progress. Use **Start over** on the start screen, or **Restart prototype** next to the phone on desktop, to clear it between participants.
-
-## Project layout
-
-```
-index.html          page shell and phone frame
-css/styles.css      all styles
-js/app.js           screens, routing, state, instrumentation
-js/logic.js         filtering, ranking, scripted answers (no DOM)
-js/art.js           generated dish illustrations (fallback when a dish has no photos)
-data/dishes.json    all menu content
-images/dishes/      stock dish photos (see CREDITS.md)
-tests/              Node tests for js/logic.js
-```
+- **Heat and portion are pictures first.** Heat is always four chilies, lit up to the dish's level and coloured from yellow to deep red. Portion is three bowls. Tags say "Filling portion", not just "Filling". The dish page shows them as two tiles, each with a one-word value, one short line, how it compares with your limit, and what diners say.
+- **Filters stay out of the way.** Picks and Menu show a *Filters* button with the number of filters on, next to the page title. The full list is read out to screen readers, and each pick's *Why it fits* line says which needs it meets.
+- **A real phone frame.** On desktop the app sits in an iPhone frame with a status bar, Dynamic Island and home indicator, and keeps the same top and bottom safe areas an iPhone does, so the tab bar sits above the home indicator. On a real iPhone the app uses the phone's own safe areas instead.
