@@ -16,9 +16,11 @@ test('menu has 18 dishes with unique ids', () => {
   assert.equal(new Set(data.dishes.map((d) => d.id)).size, 18);
 });
 
-test('defaults: everything fits', () => {
+test('defaults: a $25 budget, so everything but the $34 fish fits', () => {
+  assert.equal(defaultNeeds().budget, 25);
   const s = summarize(data, defaultNeeds());
-  assert.equal(s.fits.length, 18);
+  assert.equal(s.fits.length, 17);
+  assert.deepEqual(s.outs.map((d) => d.price), [34]);
 });
 
 test('scenario: 7 fit (rows 1,2,7,8,9,16,18), row 4 needs checking', () => {

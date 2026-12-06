@@ -42,7 +42,7 @@ The tests check the scenario from the plan's appendix: Vegetarian, up to $25, Pe
 ## The scenario path (for the video and evaluation)
 
 1. **Use sample menu** (or **Scan menu**) → 2-second "Reading menu" → **Looks right**
-2. Tap **Vegetarian**, set budget to **$25**, choose heat **Pepper warm**. The counter shows "7 of 18 dishes fit + 1 needs checking".
+2. Tap **Vegetarian**, keep the budget at **$25** (the default), choose heat **Pepper warm**. The counter shows "7 of 18 dishes fit + 1 needs checking".
 3. **Show my picks** → tap **Khao Soi with Tofu**
 4. **I'll have this** → the order card shows the line to read to the server.
 
@@ -68,7 +68,7 @@ The tests check the scenario from the plan's appendix: Vegetarian, up to $25, Pe
 |---|---|---|
 | F1 | Menu scan (simulated) | Done. Both buttons load the sample menu after 2 seconds |
 | F2 | Read-back confirmation | Done. *Looks right* / *Retake* |
-| F3 | One-screen needs setup | Done. Diet chips, $10–$50 slider with ±$1 buttons, heat limit on the MenuWise heat scale, ingredient chips with live counts, avoid chips, live "X of 18 fit" counter |
+| F3 | One-screen needs setup | Done. Diet chips, $10–$50 slider (starts at $25) with ±$1 buttons, heat limit on the MenuWise heat scale, ingredient chips with live counts, avoid chips, live "X of 18 fit" counter |
 | F4 | Top 3 picks | Done. Photo, price, 3 tags, "Why it fits", *See all* |
 | F5 | Dish explanation page | Done |
 | F6 | Source labels | Done. *On menu*, *Diner reports (n)*, *Estimated, check with server*; tap any label for a one-line explanation |

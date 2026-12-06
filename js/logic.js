@@ -46,9 +46,10 @@ export const MAIN_SECTIONS = ['Noodles', 'Mains'];
 
 export const BUDGET_MIN = 10;
 export const BUDGET_MAX = 50;
+export const BUDGET_DEFAULT = 25;
 
 export function defaultNeeds() {
-  return { diets: [], budget: BUDGET_MAX, spice: 'any', likes: [], avoids: [] };
+  return { diets: [], budget: BUDGET_DEFAULT, spice: 'any', likes: [], avoids: [] };
 }
 
 export function spiceLevel(id) {
