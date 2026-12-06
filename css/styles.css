@@ -281,15 +281,15 @@ h2.h2 { font-family: var(--display); font-weight: 400; font-size: 21px; line-hei
 .start .brand { font-size: 56px; line-height: 0.95; letter-spacing: -0.01em; }
 .start .brand em { font-style: normal; color: var(--chili); }
 .start .tagline { font-size: 20px; line-height: 1.35; max-width: 17em; }
-.start .plates { position: relative; height: 170px; margin: 18px 0 4px; }
+.start .plates { position: relative; height: 180px; margin: 18px 0 4px; }
 .start .plates .ph {
-  position: absolute; width: 132px; background: var(--sheet); padding: 6px 6px 8px;
+  position: absolute; width: 32%; background: var(--sheet); padding: 5px 5px 7px;
   border: 1.5px solid var(--rule); box-shadow: 4px 4px 0 rgba(30, 25, 18, 0.16);
 }
 .start .plates .ph img, .start .plates .ph svg { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .start .plates .ph span { display: block; margin-top: 4px; font-size: 14px; font-weight: 700; line-height: 1.2; }
 .start .plates .ph:nth-child(1) { left: 0; top: 14px; transform: rotate(-4deg); }
-.start .plates .ph:nth-child(2) { left: calc(50% - 66px); top: 0; transform: rotate(2deg); z-index: 1; }
+.start .plates .ph:nth-child(2) { left: 34%; top: 0; transform: rotate(2deg); z-index: 1; }
 .start .plates .ph:nth-child(3) { right: 0; top: 20px; transform: rotate(-1.5deg); }
 .start .actions { display: grid; gap: 12px; }
 .start .fine { font-size: 16px; color: var(--muted); margin-top: 14px; }
@@ -585,7 +585,7 @@ details.outs .rows .thumb { filter: grayscale(0.6); }
 .scale-list { list-style: none; padding: 0; margin: 0; border-top: 1.5px solid var(--rule); }
 .scale-list li { display: flex; gap: 14px; padding: 12px 4px; border-bottom: 1px solid var(--hair); }
 .scale-list li.mine { background: var(--turmeric-soft); }
-.scale-list .pips { flex: none; width: 34px; padding-top: 6px; }
+.scale-list .pips { flex: none; align-self: flex-start; width: 34px; height: 21px; margin-top: 6px; }
 .scale-list .pips i { width: 6px; }
 .scale-list .pips i:nth-child(1) { height: 9px; } .scale-list .pips i:nth-child(2) { height: 13px; }
 .scale-list .pips i:nth-child(3) { height: 17px; } .scale-list .pips i:nth-child(4) { height: 21px; }
