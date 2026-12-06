@@ -405,9 +405,8 @@ function refreshNeeds(animate = true) {
 
   const fit = s.fits.length;
   const check = s.checks.length;
-  $('#counter').innerHTML = fit
-    ? `<span class="big">${fit} of ${s.total}</span> dishes fit${check ? `<span class="check">+ ${check} ${check === 1 ? 'needs' : 'need'} checking</span>` : ''}`
-    : `<span class="big">0 of ${s.total}</span> dishes fit${check ? `<span class="check">${check} ${check === 1 ? 'needs' : 'need'} checking</span>` : ''}`;
+  const checkText = check ? `${fit ? '+ ' : ''}${check} ${check === 1 ? 'needs' : 'need'} checking` : '';
+  $('#counter').innerHTML = `<span class="big">${fit} of ${s.total}</span><span class="counter-label">dishes fit you</span>${check ? `<span class="check">${checkText}</span>` : ''}`;
   if (animate && lastFitCount !== null && lastFitCount !== fit) {
     const big = $('#counter .big');
     big.classList.remove('bump');
@@ -528,14 +527,15 @@ function viewSaved() {
       <a class="btn secondary" href="#/picks">See my picks</a>
     </div>`;
   } else {
-    body = `<p class="sub" style="margin-bottom:14px">Tick 2 or 3 dishes to compare.</p>
+    body = `<p class="sub" style="margin-bottom:14px">Select 2 or 3 dishes to compare.</p>
       <ul class="rows">${saved.map((d) => {
         const ev = evaluateDish(d, state.needs, DATA.options);
         const note = ev.status === 'fit' ? 'Fits your needs' : ev.status === 'check' ? ev.check.join('; ') : ev.out.join('; ');
         const checked = sel.includes(d.id);
         const full = !checked && sel.length >= 3;
-        return `<li class="select-row">${rowHTML(d, { note, noteClass: ev.status === 'fit' ? '' : ev.status === 'check' ? 'warn' : 'out' })}
-          <label class="cmp-toggle"><input type="checkbox" data-action="toggle-compare" data-id="${d.id}" ${checked ? 'checked' : ''} ${full ? 'disabled' : ''}><span>Compare</span><span class="visually-hidden"> ${esc(d.name)}</span></label></li>`;
+        return `<li class="select-row">
+          <label class="cmp-toggle"><input type="checkbox" data-action="toggle-compare" data-id="${d.id}" ${checked ? 'checked' : ''} ${full ? 'disabled' : ''}><span class="visually-hidden">Compare ${esc(d.name)}</span></label>
+          ${rowHTML(d, { note, noteClass: ev.status === 'fit' ? '' : ev.status === 'check' ? 'warn' : 'out' })}</li>`;
       }).join('')}</ul>
       ${sel.length >= 3 && saved.length > 3 ? '<p class="muted" style="margin-top:10px">You can compare up to 3 at a time.</p>' : ''}`;
   }
