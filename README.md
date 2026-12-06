@@ -105,7 +105,8 @@ Everything is in `data/dishes.json`. Writers can edit it without touching code.
 | `spice`, `portion` | 0–4; `light` / `regular` / `filling` |
 | `ingredients` | `{ "name", "source" }`, source is `menu`, `diners` or `estimated` |
 | `hiddenFlags` | `{ "ingredient", "question", "request" }` |
-| `photos` | Image paths, for example `"images/dishes/khao-soi-1.jpg"`. Leave empty to use the generated illustration |
+| `photos` | Image paths, for example `"images/dishes/khao-soi-tofu-1.jpg"`. Up to 3. Leave empty to use the generated illustration |
+| `photoNote` | Optional. One sentence shown under the gallery when the photos differ from the dish |
 | `art` | The generated illustration used when `photos` is empty |
 | `diners` | `{ reports, reorderPct, spiceVsExpected, portionVsExpected, notes[] }` |
 | `qa` | `{ question, answer, source, keywords[] }` for the Ask sheet |
@@ -114,7 +115,11 @@ The chip lists for diets, liked ingredients and avoided ingredients are in `opti
 
 ### Photos
 
-This build ships with generated illustrations, labelled *Sample image* on screen. To use real diner photos, put them in `images/dishes/` and list them in each dish's `photos` array (up to 3; the first is the card photo). They are then labelled *Diner photo*.
+Each dish has 1 to 3 licensed stock photos from Magnific (Freepik) in `images/dishes/`, labelled *Stock photo* on screen. They stand in for the photos diners would share in the real product. The first photo in a dish's `photos` array is the card photo. The dish gallery shows up to 3, and *What diners say* shows the rest as thumbnails. Sources, photographers and licence terms are in [CREDITS.md](CREDITS.md).
+
+When a photo doesn't match the dish exactly (for example, it shows chicken instead of tofu), `photoNote` explains this under the gallery. A dish with an empty `photos` array falls back to the generated illustration, labelled *Sample image*.
+
+To swap a photo, replace the file (4:3, about 1200 × 900 JPEG) or edit the `photos` array.
 
 ## Instrumentation
 
@@ -137,7 +142,8 @@ index.html          page shell and phone frame
 css/styles.css      all styles
 js/app.js           screens, routing, state, instrumentation
 js/logic.js         filtering, ranking, scripted answers (no DOM)
-js/art.js           generated dish illustrations
+js/art.js           generated dish illustrations (fallback when a dish has no photos)
 data/dishes.json    all menu content
+images/dishes/      stock dish photos (see CREDITS.md)
 tests/              Node tests for js/logic.js
 ```

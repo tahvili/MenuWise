@@ -683,3 +683,5 @@ details.outs .rows { opacity: 0.92; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }
   .progress i { width: 100%; }
 }
+
+.photo-note { margin: 8px 20px 0; font-size: 14px; color: var(--muted); }

@@ -66,7 +66,7 @@
         { "name": "hoisin in the sauce (contains wheat)", "source": "estimated" }
       ],
       "hiddenFlags": [],
-      "photos": [],
+      "photos": ["images/dishes/fresh-spring-rolls-1.jpg", "images/dishes/fresh-spring-rolls-2.jpg", "images/dishes/fresh-spring-rolls-3.jpg"],
       "art": { "vessel": "plate", "items": ["springrolls", "sauce:#B97A3A", "herbs"] },
       "diners": {
         "reports": 21,
@@ -119,7 +119,7 @@
         { "name": "rice-flour batter", "source": "estimated" }
       ],
       "hiddenFlags": [],
-      "photos": [],
+      "photos": ["images/dishes/crispy-tofu-bites-1.jpg", "images/dishes/crispy-tofu-bites-2.jpg", "images/dishes/crispy-tofu-bites-3.jpg"],
       "art": { "vessel": "plate", "items": ["tofufried", "sauce:#D9502B", "peanuts", "herbs"] },
       "diners": {
         "reports": 17,
@@ -168,7 +168,7 @@
         { "name": "fish sauce", "source": "estimated" }
       ],
       "hiddenFlags": [],
-      "photos": [],
+      "photos": ["images/dishes/tom-yum-shrimp-1.jpg", "images/dishes/tom-yum-shrimp-2.jpg", "images/dishes/tom-yum-shrimp-3.jpg"],
       "art": { "vessel": "bowl", "base": "#D9662B", "items": ["shrimp", "mushroom", "chili", "herbs", "lime"] },
       "diners": {
         "reports": 19,
@@ -224,7 +224,8 @@
           "request": "no fish sauce, please"
         }
       ],
-      "photos": [],
+      "photos": ["images/dishes/tom-kha-tofu-1.jpg", "images/dishes/tom-kha-tofu-2.jpg"],
+      "photoNote": "These stock photos show the chicken version. Yours comes with tofu and mushrooms.",
       "art": { "vessel": "bowl", "base": "#F0E1BC", "items": ["tofu", "mushroom", "herbs", "chili:2"] },
       "diners": {
         "reports": 3,
@@ -290,7 +291,7 @@
           "request": "no dried shrimp, please"
         }
       ],
-      "photos": [],
+      "photos": ["images/dishes/som-tam-1.jpg", "images/dishes/som-tam-2.jpg"],
       "art": { "vessel": "plate", "items": ["papaya", "tomato", "beans", "peanuts", "chili:6"] },
       "diners": {
         "reports": 9,
@@ -338,7 +339,7 @@
         { "name": "fish sauce", "source": "estimated" }
       ],
       "hiddenFlags": [],
-      "photos": [],
+      "photos": ["images/dishes/larb-gai-1.jpg", "images/dishes/larb-gai-2.jpg"],
       "art": { "vessel": "plate", "items": ["lettuce", "mince", "herbs", "chili:4"] },
       "diners": {
         "reports": 11,
@@ -383,7 +384,7 @@
         { "name": "soy sauce (contains wheat)", "source": "estimated" }
       ],
       "hiddenFlags": [],
-      "photos": [],
+      "photos": ["images/dishes/tofu-pad-thai-1.jpg", "images/dishes/tofu-pad-thai-2.jpg", "images/dishes/tofu-pad-thai-3.jpg"],
       "art": { "vessel": "plate", "items": ["noodles:#E8C07A", "tofu", "egg", "sprouts", "peanuts", "lime"] },
       "diners": {
         "reports": 38,
@@ -444,7 +445,7 @@
         { "name": "garlic and white pepper", "source": "diners" }
       ],
       "hiddenFlags": [],
-      "photos": [],
+      "photos": ["images/dishes/pad-see-ew-tofu-1.jpg"],
       "art": { "vessel": "plate", "items": ["widenoodles:#8B5A2E", "tofu", "greens", "egg"] },
       "diners": {
         "reports": 24,
@@ -493,7 +494,7 @@
         { "name": "chili oil on the side", "source": "estimated" }
       ],
       "hiddenFlags": [],
-      "photos": [],
+      "photos": ["images/dishes/khao-soi-tofu-1.jpg", "images/dishes/khao-soi-tofu-2.jpg"],
       "art": { "vessel": "bowl", "base": "#DE9533", "items": ["noodles:#F3D488", "tofu", "crispy", "greens", "lime"] },
       "diners": {
         "reports": 14,
@@ -554,7 +555,8 @@
         { "name": "oyster sauce", "source": "estimated" }
       ],
       "hiddenFlags": [],
-      "photos": [],
+      "photos": ["images/dishes/beef-pad-see-ew-1.jpg", "images/dishes/beef-pad-see-ew-2.jpg"],
+      "photoNote": "These stock photos show pork and chicken versions. Yours comes with beef.",
       "art": { "vessel": "plate", "items": ["widenoodles:#7C4A22", "beef", "greens"] },
       "diners": {
         "reports": 15,
@@ -593,7 +595,7 @@
         { "name": "fish sauce and oyster sauce", "source": "estimated" }
       ],
       "hiddenFlags": [],
-      "photos": [],
+      "photos": ["images/dishes/drunken-noodles-shrimp-1.jpg", "images/dishes/drunken-noodles-shrimp-2.jpg"],
       "art": { "vessel": "plate", "items": ["widenoodles:#9A5C2C", "shrimp", "basil", "chili:6", "peppers"] },
       "diners": {
         "reports": 12,
@@ -632,7 +634,8 @@
         { "name": "soy sauce (contains wheat)", "source": "estimated" }
       ],
       "hiddenFlags": [],
-      "photos": [],
+      "photos": ["images/dishes/basil-tofu-1.jpg", "images/dishes/basil-tofu-2.jpg"],
+      "photoNote": "The second stock photo shows the chicken version.",
       "art": { "vessel": "plate", "items": ["rice", "tofu", "basil", "beans", "chili:5"] },
       "diners": {
         "reports": 10,
@@ -671,7 +674,7 @@
         { "name": "cinnamon and cardamom", "source": "diners" }
       ],
       "hiddenFlags": [],
-      "photos": [],
+      "photos": ["images/dishes/veg-massaman-1.jpg"],
       "art": { "vessel": "bowl", "base": "#C47F38", "items": ["potato", "carrot", "peanuts", "siderice"] },
       "diners": {
         "reports": 13,
@@ -710,7 +713,7 @@
         { "name": "fish sauce and shrimp paste", "source": "estimated" }
       ],
       "hiddenFlags": [],
-      "photos": [],
+      "photos": ["images/dishes/panang-chicken-1.jpg", "images/dishes/panang-chicken-2.jpg", "images/dishes/panang-chicken-3.jpg"],
       "art": { "vessel": "bowl", "base": "#BF4E28", "items": ["chicken", "herbs", "chili:3", "siderice"] },
       "diners": {
         "reports": 16,
@@ -756,7 +759,7 @@
           "request": "curry paste without shrimp paste, please"
         }
       ],
-      "photos": [],
+      "photos": ["images/dishes/tofu-green-curry-1.jpg", "images/dishes/tofu-green-curry-2.jpg", "images/dishes/tofu-green-curry-3.jpg"],
       "art": { "vessel": "bowl", "base": "#9AB46A", "items": ["tofu", "eggplant", "basil", "chili:4", "siderice"] },
       "diners": {
         "reports": 8,
@@ -803,7 +806,7 @@
         { "name": "soy sauce (contains wheat)", "source": "estimated" }
       ],
       "hiddenFlags": [],
-      "photos": [],
+      "photos": ["images/dishes/pineapple-fried-rice-1.jpg", "images/dishes/pineapple-fried-rice-2.jpg"],
       "art": { "vessel": "plate", "items": ["friedrice:#E5BF55", "pineapple", "tofu", "cashews", "herbs"] },
       "diners": {
         "reports": 20,
@@ -847,7 +850,7 @@
         { "name": "fish sauce", "source": "estimated" }
       ],
       "hiddenFlags": [],
-      "photos": [],
+      "photos": ["images/dishes/whole-fried-fish-1.jpg", "images/dishes/whole-fried-fish-2.jpg", "images/dishes/whole-fried-fish-3.jpg"],
       "art": { "vessel": "platter", "items": ["fish", "herbs", "chili:4", "lime"] },
       "diners": {
         "reports": 2,
@@ -884,7 +887,7 @@
         { "name": "toasted sesame seeds", "source": "diners" }
       ],
       "hiddenFlags": [],
-      "photos": [],
+      "photos": ["images/dishes/mango-sticky-rice-1.jpg", "images/dishes/mango-sticky-rice-2.jpg", "images/dishes/mango-sticky-rice-3.jpg"],
       "art": { "vessel": "plate", "items": ["stickyrice", "mango", "drizzle"] },
       "diners": {
         "reports": 45,

@@ -128,7 +128,7 @@ function needsSummaryHTML() {
 function photoHTML(dish, variant = 0, { note = true } = {}) {
   const src = dish.photos && dish.photos.length ? dish.photos[variant % dish.photos.length] : null;
   if (src) {
-    return `<img src="${esc(src)}" alt="Diner photo of ${esc(dish.name)}" loading="lazy">${note ? '<span class="img-note">Diner photo</span>' : ''}`;
+    return `<img src="${esc(src)}" alt="Photo of ${esc(dish.name)}" loading="lazy">${note ? '<span class="img-note">Stock photo</span>' : ''}`;
   }
   return `${dishArt(dish, variant)}<span class="visually-hidden">Illustration of ${esc(dish.name)}</span>${note ? '<span class="img-note" aria-hidden="true">Sample image</span>' : ''}`;
 }
@@ -559,12 +559,14 @@ function viewDish(id) {
   const ev = evaluateDish(d, state.needs, DATA.options);
   const stats = dinerStats(d, state.ratings[d.id]);
   const fsrc = factSource(d);
-  const variants = [0, 1, 2];
+  const nPhotos = (d.photos || []).length;
+  // Real photos: one slide each (up to 3). No photos: three illustration variants.
+  const variants = nPhotos ? [...Array(Math.min(3, nPhotos)).keys()] : [0, 1, 2];
 
   const gallery = `<div class="gallery" aria-label="Photos of ${esc(d.name)}">
     <div class="track" id="gallery-track">${variants.map((v) => `<div class="slide" role="group" aria-label="Photo ${v + 1} of ${variants.length}">${photoHTML(d, v)}</div>`).join('')}</div>
-    <div class="dots" aria-hidden="true">${variants.map((v) => `<i class="${v === 0 ? 'on' : ''}"></i>`).join('')}</div>
-  </div>`;
+    ${variants.length > 1 ? `<div class="dots" aria-hidden="true">${variants.map((v) => `<i class="${v === 0 ? 'on' : ''}"></i>`).join('')}</div>` : ''}
+  </div>${d.photoNote ? `<p class="photo-note">${esc(d.photoNote)}</p>` : ''}`;
 
   let status;
   if (needsAreDefault()) status = '';
@@ -600,6 +602,7 @@ function viewDish(id) {
 
   const ingredients = `<ul class="ingredients">${d.ingredients.map((i) => `<li><span class="iname">${esc(i.name)}</span>${srcHTML(i.source, i.source === 'diners' ? stats.reports : 0)}</li>`).join('')}</ul>`;
 
+  const thumbVariants = nPhotos ? variants.slice(1) : [1, 2];
   let dinersBlock;
   if (!stats.reports) {
     dinersBlock = `<div class="diners"><p class="thin">No diner reports yet. Everything above comes from the menu or is estimated.</p></div>`;
@@ -612,7 +615,7 @@ function viewDish(id) {
       </div>
       ${stats.reports < 5 ? `<p class="thin">Only ${plural(stats.reports, 'diner has', 'diners have')} rated this. Treat it as a rough guide.</p>` : ''}
       <ul class="notes">${(d.diners.notes || []).slice(0, 3).map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
-      <div class="thumbs" aria-hidden="true">${[1, 2].map((v) => `<div class="t">${photoHTML(d, v, { note: false })}</div>`).join('')}</div>
+      ${thumbVariants.length ? `<div class="thumbs" aria-hidden="true">${thumbVariants.map((v) => `<div class="t">${photoHTML(d, v, { note: false })}</div>`).join('')}</div>` : ''}
       ${stats.includesMine ? '<p class="mine">Includes your rating. Thank you!</p>' : ''}
     </div>`;
   }
