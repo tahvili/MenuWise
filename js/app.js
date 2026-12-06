@@ -61,13 +61,23 @@ function freshState() {
     requests: {},
     heatReq: {},
     lastList: '#/picks',
+    budgetV2: true,
   };
 }
 
 function loadState() {
   try {
     const raw = localStorage.getItem(STORE_KEY);
-    if (raw) return { ...freshState(), ...JSON.parse(raw) };
+    if (raw) {
+      const stored = JSON.parse(raw);
+      const st = { ...freshState(), ...stored };
+      // Older builds started the budget at $50. Move a budget still at that old default to the new $25 one, once.
+      if (!stored.budgetV2) {
+        if (st.needs && st.needs.budget === BUDGET_MAX) st.needs = { ...st.needs, budget: defaultNeeds().budget };
+        st.budgetV2 = true;
+      }
+      return st;
+    }
   } catch (_) { /* storage blocked: run in memory */ }
   return freshState();
 }
