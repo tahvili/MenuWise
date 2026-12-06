@@ -93,7 +93,7 @@ h1, .display { font-family: var(--display); font-weight: 400; }
 /* ---------- Stage and phone frame ---------- */
 
 .stage { min-height: 100%; display: flex; align-items: center; justify-content: center; gap: 48px; }
-.device { position: relative; width: 100%; height: 100vh; height: 100dvh; background: var(--paper); overflow: hidden; }
+.device { position: relative; width: 100%; height: 100vh; height: 100dvh; background: var(--paper); overflow: hidden; overflow: clip; }
 .desk-note { display: none; }
 
 @media (min-width: 720px) and (min-height: 640px) {
@@ -113,7 +113,7 @@ h1, .display { font-family: var(--display); font-weight: 400; }
 }
 @media (max-width: 1000px) { .desk-note { display: none !important; } }
 
-.app { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.app { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: clip; }
 
 /* ---------- Top bar ---------- */
 
@@ -344,12 +344,12 @@ input[type='range']::-moz-range-thumb { width: 22px; height: 22px; border-radius
 
 /* Heat picker: one row per level, anchored to a familiar food */
 .heat-picker { border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--sheet); overflow: hidden; }
-.heat-picker input { position: absolute; opacity: 0; pointer-events: none; }
+.heat-picker input { position: absolute; left: 14px; top: 50%; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
 .heat-picker label {
   display: flex; gap: 14px; align-items: center; min-height: 64px; padding: 10px 14px;
   cursor: pointer; border-top: 1px solid var(--hair); position: relative;
 }
-.heat-picker label:first-of-type { border-top: 0; }
+.heat-picker label:first-child { border-top: 0; }
 .heat-picker label .pips { flex: none; width: 34px; }
 .heat-picker label .pips i { width: 6px; }
 .heat-picker label .pips i:nth-child(1) { height: 9px; } .heat-picker label .pips i:nth-child(2) { height: 13px; }
@@ -362,9 +362,9 @@ input[type='range']::-moz-range-thumb { width: 22px; height: 22px; border-radius
   content: ''; flex: none; width: 22px; height: 22px; border-radius: 50%;
   border: 2px solid var(--hair-strong); background: var(--sheet);
 }
-.heat-picker input:checked + label { background: var(--turmeric-soft); }
-.heat-picker input:checked + label::after { border-color: var(--rule); background: radial-gradient(circle, var(--ink) 0 5px, var(--sheet) 6px); }
-.heat-picker input:focus-visible + label { outline: 3px solid var(--info-ink); outline-offset: -3px; }
+.heat-picker label:has(input:checked) { background: var(--turmeric-soft); }
+.heat-picker label:has(input:checked)::after { border-color: var(--rule); background: radial-gradient(circle, var(--ink) 0 5px, var(--sheet) 6px); }
+.heat-picker label:has(input:focus-visible) { outline: 3px solid var(--info-ink); outline-offset: -3px; }
 
 .counter { flex: 1; min-width: 0; line-height: 1.3; }
 .counter .big { font-family: var(--display); font-size: 24px; display: inline-block; }

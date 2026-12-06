@@ -290,8 +290,8 @@ function viewNeeds() {
   const spice = SPICE_LEVELS.map((s) => {
     const h = heat(s.max);
     const any = s.id === 'any';
-    return `<input type="radio" name="spice" id="spice-${s.id}" value="${s.id}" ${n.spice === s.id ? 'checked' : ''}>
-      <label for="spice-${s.id}">
+    return `<label for="spice-${s.id}">
+        <input type="radio" name="spice" id="spice-${s.id}" value="${s.id}" ${n.spice === s.id ? 'checked' : ''}>
         ${heatPips(s.max)}
         <span class="hp-text">
           <span class="hp-name">${esc(any ? 'Any heat' : h.name)}</span>
