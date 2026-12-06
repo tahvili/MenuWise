@@ -514,6 +514,26 @@ function viewMenu() {
 }
 
 // Saved tab
+/** A compact Saved row: name and price, then heat and portion on one line, then whether it fits. */
+function savedRowHTML(d, ev) {
+  const status = ev.status === 'fit'
+    ? `<span class="srow-status fit">${ICONS.check}Fits you</span>`
+    : ev.status === 'check'
+      ? `<span class="srow-status check">${esc(ev.check[0])}</span>`
+      : `<span class="srow-status out">${esc(shortReason(ev.out[0]))}${ev.out.length > 1 ? ` +${ev.out.length - 1}` : ''}</span>`;
+  return `<a class="row srow" href="#/dish/${d.id}">
+    <span class="thumb">${photoHTML(d, 0, { note: false })}</span>
+    <span class="info">
+      <span class="top"><span class="name">${esc(d.name)}</span><span class="price">$${d.price}</span></span>
+      <span class="srow-meta">
+        <span>${heatPips(d.spice)}<span class="visually-hidden">Heat: </span>${esc(HEAT_SCALE[d.spice].name)}</span>
+        <span>${bowlsHTML(PORTION_LEVEL[d.portion])}<span class="visually-hidden">Portion: </span>${esc(PORTION_WORDS[d.portion])}</span>
+      </span>
+      ${status}
+    </span>
+  </a>`;
+}
+
 function viewSaved() {
   const saved = state.saved.map((id) => byId[id]).filter(Boolean);
   state.compareSel = state.compareSel.filter((id) => state.saved.includes(id));
@@ -527,15 +547,14 @@ function viewSaved() {
       <a class="btn secondary" href="#/picks">See my picks</a>
     </div>`;
   } else {
-    body = `<p class="sub" style="margin-bottom:14px">Select 2 or 3 dishes to compare.</p>
+    body = `<p class="sub saved-hint">Select 2 or 3 to compare.</p>
       <ul class="rows">${saved.map((d) => {
         const ev = evaluateDish(d, state.needs, DATA.options);
-        const note = ev.status === 'fit' ? 'Fits your needs' : ev.status === 'check' ? ev.check.join('; ') : ev.out.join('; ');
         const checked = sel.includes(d.id);
         const full = !checked && sel.length >= 3;
         return `<li class="select-row">
           <label class="cmp-toggle"><input type="checkbox" data-action="toggle-compare" data-id="${d.id}" ${checked ? 'checked' : ''} ${full ? 'disabled' : ''}><span class="visually-hidden">Compare ${esc(d.name)}</span></label>
-          ${rowHTML(d, { note, noteClass: ev.status === 'fit' ? '' : ev.status === 'check' ? 'warn' : 'out' })}</li>`;
+          ${savedRowHTML(d, ev)}</li>`;
       }).join('')}</ul>
       ${sel.length >= 3 && saved.length > 3 ? '<p class="muted" style="margin-top:10px">You can compare up to 3 at a time.</p>' : ''}`;
   }
@@ -546,7 +565,7 @@ function viewSaved() {
       <h1 tabindex="-1">Saved dishes</h1>
       ${body}
     </div>
-    ${saved.length ? `<div class="actionbar"><button type="button" class="btn primary" data-action="open-compare" ${sel.length < 2 ? 'disabled' : ''}>${sel.length < 2 ? 'Tick 2 or 3 to compare' : `Compare ${sel.length} dishes`}</button></div>` : ''}`,
+    ${saved.length ? `<div class="actionbar"><button type="button" class="btn primary" data-action="open-compare" ${sel.length < 2 ? 'disabled' : ''}>${sel.length < 2 ? 'Select 2 or 3 to compare' : `Compare ${sel.length} dishes`}</button></div>` : ''}`,
   };
 }
 

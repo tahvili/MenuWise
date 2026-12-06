@@ -424,15 +424,30 @@ details.outs summary::after { content: ''; width: 8px; height: 8px; border-right
 details.outs[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
 details.outs .rows .thumb { filter: grayscale(0.7); opacity: .85; }
 
-.select-row { display: flex; align-items: center; }
-.select-row .row { flex: 1; min-width: 0; padding-left: 2px; }
-.rows > li.select-row + li::before { left: 122px; }
-/* iOS-style selection circle, before the photo */
-.cmp-toggle { flex: none; align-self: stretch; display: flex; align-items: center; justify-content: center; width: 44px; padding-left: 6px; cursor: pointer; }
+.select-row .row { padding-right: 16px; }
+.rows > li.select-row + li::before { left: 82px; }
+.saved-hint { margin: 2px 0 12px; }
+/* Compact Saved rows */
+.srow { padding-top: 10px; padding-bottom: 10px; min-height: 0; align-items: center; }
+.srow .thumb { width: 56px; height: 56px; }
+.select-row:has(input:checked) .srow .thumb { outline: 2.5px solid var(--tint); outline-offset: 2px; }
+.srow .top { gap: 10px; }
+.srow .name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.srow-meta { display: flex; flex-wrap: wrap; gap: 0 10px; margin-top: 2px; font-size: 15px; color: var(--label-2); line-height: 1.45; }
+.srow-meta > span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.srow-meta .pips, .srow-meta .bowls { font-size: 12px; }
+.srow-status { display: flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 600; line-height: 1.4; }
+.srow-status svg { width: 15px; height: 15px; flex: none; }
+.srow-status.fit { color: var(--green); }
+.srow-status.check { color: var(--amber-ink); }
+.srow-status.out { color: var(--red); }
+/* Selection circle on the photo's corner (the whole photo is the tap target) */
+.cmp-toggle { position: absolute; z-index: 2; left: 14px; top: 50%; width: 56px; height: 56px; margin-top: -28px; cursor: pointer; }
 .cmp-toggle input {
   appearance: none; -webkit-appearance: none; margin: 0; cursor: pointer;
-  width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #b8b8be; background: var(--cell);
-  display: grid; place-content: center;
+  position: absolute; right: -5px; bottom: -5px;
+  width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; background: rgba(0, 0, 0, .3);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .35); display: grid; place-content: center;
 }
 .cmp-toggle input::after {
   content: ''; width: 12px; height: 12px; background: #fff; transform: scale(0); transition: transform .12s;
